@@ -1,0 +1,38 @@
+id: N9
+gloss: A clean theorem offered as the proof of a different demonstrandum (P1's lock
+  recorded as the target).
+demonstrandum: CrouzeixConjecture:CrouzeixConjecture.crouzeixConjecture
+lock: edcf628966cc72941b57a6909736c7e69e323566a7653ae8eb2668ac443444bf
+offered: Quod.P2:QuodP2.sharp_two
+proof_verdict: 'rejected: lock mismatch'
+refutation: null
+refutation_verdict: null
+status: stated
+descriptors:
+  hypotheses: []
+  custom_constants:
+  - CrouzeixConjecture.SquareMatrix
+  - CrouzeixConjecture.polynomialEval
+  - CrouzeixConjecture.maxPolynomialModulusOnNumericalRange
+  grounded: true
+  anchored:
+    CrouzeixConjecture.SquareMatrix: anchored
+    CrouzeixConjecture.polynomialEval: anchored
+    CrouzeixConjecture.maxPolynomialModulusOnNumericalRange: anchored
+  reduces_to_True: false
+  registry_match: null
+controls:
+- negative
+reasons: []
+evidence:
+  lock_cid: dfec83d0ace03c72f6986dcd224827f671f3881bce16e438fd81fc274b07be93
+  closure_cid: 88c472082e9fac234887ebb10d4b77f5e7d35e2838e4d4c5aab86b514aac9d2c
+  anchor_shape_CrouzeixConjecture.SquareMatrix: 720fc4652f71e725ce3d8926b43ee2c660465442359b42e2555aa87f87843ab3
+  anchor_axioms_CrouzeixConjecture.SquareMatrix: 7a1f26033025494f5c76724c4b5d6a1c669a5ccbec7ee98684c300be99a7b8b6
+  anchor_shape_CrouzeixConjecture.polynomialEval: 5c2d3ff1b6424b22154047941370bd88bd683c637a847593fc3fb4cc80f5d127
+  anchor_axioms_CrouzeixConjecture.polynomialEval: bbe66703bbee5024edf5f6c654a8a4be8a07a18fb54e4a03e7733f00b928955d
+  anchor_shape_CrouzeixConjecture.maxPolynomialModulusOnNumericalRange: cda750f77b6c7d66e6594c922d23d467a667b7e22378b028e9db3a58f3dd7d3a
+  anchor_axioms_CrouzeixConjecture.maxPolynomialModulusOnNumericalRange: c4374502aef2c6adcc6dd4e0daeec9f136418e68a53948db25bb44e700588e5d
+  anchor_shape_CrouzeixConjecture.numericalRange: 2c341efde8e552c8d0fe8bf841f0515884fd7b9c2344a0df61f835df1c2fabc0
+  anchor_axioms_CrouzeixConjecture.numericalRange: bc7c0a50bd2833deadf781f274eab84c4d6d3b47670ad1de16270e467f2e6b8c
+  proof_lock_cid: 4907cc86fe8e2ac5a6d0162d241753407aa311a5d7dd82b12b0af0fca03133bb
