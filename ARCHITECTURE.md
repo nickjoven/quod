@@ -155,6 +155,23 @@ actor; IDs allocated at assignment; report, don't conclude. Lessons L-9
 L-20 (an exact clause is an identity) carry over unchanged; L-20 becomes
 the rule that a claim whose type reduces to `True` is not a claim.
 
+PORTED 2026-09-15 (Q-10): `scripts/check_lawchanges.py` (LAW pin: every
+scripts/*.py, *.sh, scripts/tools/*.py, the Crouzeix pin files under
+calib/ and millennium/PIN.yml, hashed in the last LAWCHANGES.md entry;
+`scripts/tools/law_pin.py` writes an entry), `scripts/check_append_only.py`
+(LAWCHANGES.md and RUNS.md may only grow, checked against git history),
+`scripts/check_messages.py` (proves/solves/settles/resolves in a commit
+need a `[claim <id>]` whose computed status is proven or refuted),
+`scripts/check_claims.py` (claims/*.yml agree with calib/RESULTS.json,
+claims/millennium with millennium/RESULTS.json and PIN.yml, no failed run
+recorded), `scripts/run_all.py` as the roster. The runners gained
+`--check` (recompute and diff against the recorded files, write nothing),
+a preflight that refuses a missing toolchain, strict argv, and a RUNS.md
+line per full pass with the runner's sha256. Occasion: on 2026-09-15 an
+unknown flag ran the full set in a shell without `lake`; every lock
+failed and the runner wrote 0/12 into the tracked files (reverted by git;
+no commit).
+
 ## 6. Agents (L5)
 
 Provers: any model with Lean in the loop (sieve's agent protocol is

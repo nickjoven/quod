@@ -80,7 +80,7 @@
     instantiation edge (`Type u` ↦ `Type`) would lift this.
 - id: Q-10
   severity: high
-  status: open
+  status: closed 2026-09-16 LAWCHANGES.md LAW-1 + scripts/check_{lawchanges,append_only,messages,claims}.py + run_all.py; calibrate.py/registry_import.py --check (recompute-and-diff, nothing written); RUNS.md; full --check clean 12/12 (969 s) and registry --check clean 7/7 (215 s) on the NUC
   title: claim files and RESULTS.json are unguarded plain files
   detail: A status can be typed by hand and nothing notices until a rerun.
     No LAW pin of the runner scripts, no append-only gate, no message gate.
@@ -207,7 +207,7 @@
     ids or are not discharged).
 - id: Q-23
   severity: low
-  status: open
+  status: closed 2026-09-16 --smoke (N2,N9 recompute-and-diff, no ket); RUNS.md records the runner sha256 per full pass; preflight refuses a missing lake/checker; unknown argv exits 2
   title: the runner has no smoke test; a refactor shipped with its main loop broken
   detail: calibrate.py's per-claim gates were moved into evaluate() while a
     run was in flight; that run (PASS 11/11) had loaded the pre-refactor
