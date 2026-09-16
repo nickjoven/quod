@@ -1,5 +1,31 @@
 # Replacement run checkpoint
 
+## Live launch update
+
+The user authorized long-lived execution and aquarium visibility after the
+checkpoint below. The solver service started on 2026-09-15 at 23:52:58 EDT;
+the launch marker now exists. Both `vacuum-restart.service` and
+`vacuum-aquarium.service` are enabled and run under the lingering user manager.
+Open http://localhost:8765 on this machine for the read-only aquarium. It shows
+the replacement database's committed checkpoints and live host process activity.
+`restart-launch.json` is a point-in-time observation, not a current status file.
+
+Routine operation:
+
+```sh
+systemctl --user show vacuum-restart.service vacuum-aquarium.service -p ActiveState -p MainPID
+journalctl --user -u vacuum-restart.service -f
+journalctl --user -u vacuum-aquarium.service -n 20
+```
+
+The aquarium has six passing tests, including simultaneous WAL reader/writer
+behavior. Live desktop and mobile browser checks showed no JavaScript errors
+or horizontal page overflow. Its service can restart independently of the
+solver. Only the dashboard and this handoff changed after launch; registered
+numerical source files remain frozen.
+
+The remaining sections describe the earlier, unstarted checkpoint.
+
 The interrupted selected run remains historical evidence: 21 completed SU(2)
 cells, one interrupted U(1) cell, and 20 unattempted cells. No replacement
 target cell has been executed. This checkpoint prepares a new, separately

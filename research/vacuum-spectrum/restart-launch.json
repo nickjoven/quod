@@ -1,0 +1,80 @@
+{
+  "observed_utc": "2026-09-16T04:04:29.815204+00:00",
+  "registration_commit": "290e6374ba8293c75d11b5972ecd6833148f4c66",
+  "authorization": "User requested long-lived resumption and aquarium visibility.",
+  "dashboard": "http://localhost:8765",
+  "services": {
+    "solver": "vacuum-restart.service",
+    "aquarium": "vacuum-aquarium.service",
+    "enabled": true,
+    "linger": true
+  },
+  "run": {
+    "source": "restart",
+    "state": "running",
+    "selected": 42,
+    "completed": 11,
+    "active": [
+      "SU2:g=0.60:eta=1"
+    ],
+    "checkpoints": 123,
+    "checkpoint_age": 42.97970747947693,
+    "event_age": 0.5970220565795898,
+    "last_event": "cache/11/certificate/2dd7317f22013f6fb91969914f639ea5a221e670916e1668e94ebbbcf80c0b83",
+    "attempts": 1,
+    "recoveries": 0,
+    "progress": {
+      "restores": 0,
+      "steps": 2758,
+      "t": 10.42538448784276,
+      "t_bound": 10.42538448784276,
+      "cell": "SU2:g=0.60:eta=0.5",
+      "slot": 7,
+      "grid": 4800,
+      "tolerance": [
+        1e-10,
+        1e-20
+      ],
+      "current": false
+    },
+    "completion": null,
+    "error": null
+  },
+  "processes": [
+    {
+      "pid": 33603,
+      "identity": "33603:305824",
+      "name": "python",
+      "role": "vacuum solver",
+      "state": "R",
+      "cpu": 94.83321331381286,
+      "rss": 141914112,
+      "cpu_seconds": 689.63,
+      "elapsed": 729.6200000000003
+    },
+    {
+      "pid": 40993,
+      "identity": "40993:368175",
+      "name": "python",
+      "role": "aquarium",
+      "state": "S",
+      "cpu": 0.026038773562277004,
+      "rss": 23711744,
+      "cpu_seconds": 0.14,
+      "elapsed": 106.11000000000013
+    }
+  ],
+  "validation": {
+    "aquarium_tests": 6,
+    "browser_runtime_exceptions": 0,
+    "desktop": [
+      1440,
+      1100
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "scope": "Point-in-time launch observation; use the live aquarium or database for current progress."
+}
