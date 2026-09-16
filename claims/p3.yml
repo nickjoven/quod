@@ -20,6 +20,6 @@ controls:
 reasons:
 - 'dedup with Nat.exists_infinite_primes: same lock'
 evidence:
-  lock_cid: ce9874f9e2e654ad8e345edf6cba1bb7a2bde8ce0a0ddc679b0450bca037379c
-  axioms_cid: dd1f1fab86b86a2bd3a1de49b6ad8517dd5ddc87614b8d50d5db51a308df15f4
+  lock_cid: f24314862c63b32c00549ab2f1c3b0061b23d49e422037199a09216da78a895b
+  axioms_cid: ec3a740d54ac9c81143d5427592e079f505580472c1888371d9c1bac0eb6fda9
   checker_cid: 1a904a4446604929fa8893e24acf6be65a3fd9038f0ada7f71aa350301dfa1ab

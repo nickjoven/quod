@@ -239,51 +239,137 @@ def ket_put(text):
     return r.stdout.strip() if r.returncode == 0 else None
 
 
-def lock(proj, module, decl):
-    rc, out = run(["python3", f"{SCRIPTS}/lock.py", proj, module, decl, "--json"])
-    if rc != 0:
-        return None, out
-    return json.loads(out[out.index("{"):]), out
+# ---- requests (Q-13): evaluate() is a generator that YIELDS these; run_controls()
+# drives every control in lockstep and answers a wave of requests with ONE Lean
+# process per (project, imports), memoized by key, so the same lock or anchor
+# asked by several controls is computed once and a module is imported once per wave.
+sys.path.insert(0, SCRIPTS)
+import lock as T_lock, axiom_gate as T_ax, anchor_check as T_anchor, closure as T_closure, refute_check as T_refute  # noqa: E402
+from leanbatch import Batch  # noqa: E402
 
 
-def axioms(proj, module, decl):
-    rc, out = run(["python3", f"{SCRIPTS}/axiom_gate.py", proj, module, decl, "--json"])
-    try:
-        js = json.loads(out[out.index("{"):out.rindex("}") + 1])
-        res = js["results"][0]
-    except Exception:
-        res = {"ok": False, "extra": ["<lean error>"], "axioms": []}
-    return rc, res, out
+class Req:
+    def __init__(self, key, proj=None, imports=(), preludes=(), snippet=None, parse=None, argv=None):
+        self.key, self.proj, self.imports, self.preludes = key, proj, tuple(imports), tuple(preludes)
+        self.snippet, self.parse, self.argv = snippet, parse, argv
+        self.kind = "proc" if argv else "lean"
 
 
-def anchor_shape(proj, module, anchor, const):
-    rc, out = run(["python3", f"{SCRIPTS}/anchor_check.py", proj, module, anchor, const, "--json"])
-    try:
-        js = json.loads(out[out.index("{"):out.rindex("}") + 1])
-    except Exception:
-        js = {"ok": False, "reason": "anchor_check failed to run", "rhs_custom": []}
-    return js, out
+def req_lock(proj, module, decl):
+    return Req(("lock", proj, module, decl), proj, [module], T_lock.PRELUDES,
+               lambda rid: T_lock.snippet(rid, decl), lambda t: T_lock.parse(t, module, decl))
+
+
+def req_axioms(proj, module, decl):
+    def parse(t):
+        results, failed = T_ax.parse(t, [decl])
+        return {"ok": False, "extra": ["<lean error>"], "axioms": []} if failed else results[0]
+    return Req(("axioms", proj, module, decl), proj, [module], T_ax.PRELUDES,
+               lambda rid: T_ax.snippet(rid, [decl]), parse)
+
+
+def req_anchor(proj, module, anchor, const):
+    return Req(("anchor", proj, module, anchor, const), proj, [module], T_anchor.PRELUDES,
+               lambda rid: T_anchor.snippet(rid, anchor, const),
+               lambda t: T_anchor.parse(t, anchor, const) or {"ok": False, "reason": "anchor_check failed to run", "rhs_custom": []})
+
+
+def req_closure(proj, module, roots):
+    return Req(("closure", proj, module, tuple(roots)), proj, [module], T_closure.PRELUDES,
+               lambda rid: T_closure.snippet(rid, roots), T_closure.parse)
+
+
+def req_refute(proj, module, ref, cmodule, claim):
+    return Req(("refute", proj, module, ref, cmodule, claim), proj, T_refute.imports(module, cmodule),
+               T_refute.PRELUDES, lambda rid: T_refute.snippet(rid, ref, claim), lambda t: T_refute.parse(t, ref, claim))
+
+
+def req_proc(key, argv, cwd):
+    """A plain subprocess (lean4checker, hyp_mutant), memoized by key."""
+    return Req(key, proj=cwd, argv=argv)
+
+
+STATS = {"waves": 0, "lean": 0, "proc": 0}   # per run: batches are Lean processes
+
+
+def run_controls(controls, checker=CHECKER):
+    """Drive evaluate() for every control in waves. Returns the records in order."""
+    gens, recs, pending, memo = [], [None] * len(controls), {}, {}
+    for i, c in enumerate(controls):
+        g = evaluate(c, checker); gens.append(g)
+        try:
+            pending[i] = next(g)
+        except StopIteration as e:
+            recs[i] = e.value
+    def flat(x):
+        return [x] if isinstance(x, Req) else [r for y in x for r in flat(y)]
+
+    def answer(x):
+        return memo[x.key] if isinstance(x, Req) else [answer(y) for y in x]
+
+    while pending:
+        STATS["waves"] += 1
+        groups, reqs_now = {}, [r for x in pending.values() for r in flat(x)]
+        for r in reqs_now:
+            if r.key not in memo and r.kind == "lean":
+                groups.setdefault((r.proj, r.imports), {})[r.key] = r
+        for (proj, imports), reqs in groups.items():
+            b, rid_of = Batch(proj, imports), {}
+            for n, (key, r) in enumerate(reqs.items()):
+                rid = f"r{n}"; rid_of[rid] = key; b.add(rid, r.snippet(rid), r.preludes)
+            outs = b.run(); STATS["lean"] += 1
+            for rid, key in rid_of.items():
+                memo[key] = (reqs[key].parse(outs[rid]), outs[rid])
+        for r in reqs_now:
+            if r.key not in memo and r.kind == "proc":
+                rc, out = run(r.argv, cwd=r.proj); memo[r.key] = ((rc, out), out); STATS["proc"] += 1
+        for i in list(pending):
+            try:
+                pending[i] = gens[i].send(answer(pending[i]))
+            except StopIteration as e:
+                recs[i] = e.value; del pending[i]
+    return recs
+
+
+def parallel(gens):
+    """Drive several request-generators in lockstep so their requests leave in the
+    same wave. A generator itself: yields lists of requests, receives the matching
+    lists of answers, returns the sub-generators' results in order."""
+    results, live = [None] * len(gens), {}
+    for i, g in enumerate(gens):
+        try:
+            live[i] = next(g)
+        except StopIteration as e:
+            results[i] = e.value
+    while live:
+        idx = list(live)
+        answers = yield [live[i] for i in idx]
+        for i, a in zip(idx, answers):
+            try:
+                live[i] = gens[i].send(a)
+            except StopIteration as e:
+                results[i] = e.value; del live[i]
+    return results
 
 
 def anchored(cc, table, rec, seen=()):
     """Reasons why `cc` is NOT anchored (empty list = anchored). Recurses through the
-    anchor's right-hand side; a cycle counts as unanchored."""
+    anchor's right-hand side; a cycle counts as unanchored. Generator: yields requests."""
     if cc in seen:
         return [f"{cc} (anchor cycle)"]
     a = table.get(cc)
     if a is None:
         return [cc]
-    shape, raw = anchor_shape(*a, cc)
+    shape, raw = yield req_anchor(*a, cc)
     rec["evidence"][f"anchor_shape_{cc}"] = ket_put(raw)
     if not shape["ok"]:
         return [f"{cc} ({shape['reason']})"]
-    _, ax, raw2 = axioms(*a)
+    ax, raw2 = yield req_axioms(*a)
     rec["evidence"][f"anchor_axioms_{cc}"] = ket_put(raw2)
     if not ax["ok"]:
         return [f"{cc} (anchor axioms {ax['extra']})"]
-    bad = []
-    for d in shape["rhs_custom"]:
-        bad += anchored(d["name"], table, rec, seen + (cc,))
+    subs = yield from parallel([anchored(d["name"], table, rec, seen + (cc,)) for d in shape["rhs_custom"]])
+    bad = [b for sub in subs for b in sub]
     return [f"{cc} via {b}" for b in bad]
 
 
@@ -312,7 +398,8 @@ def axiom_verdict(ax):
 
 
 def evaluate(c, checker=CHECKER):
-    """Compute the record for one control/claim under SEMANTICS.md.
+    """Compute the record for one control/claim under SEMANTICS.md. A generator:
+    every Lean question is yielded as a Req and answered by run_controls().
     c: id, proj, module, decl (the offered declaration; also D unless `demonstrandum`
     names another), optional demonstrandum, refutation, anchors, stale_lock,
     dedup_with, mutants, checker_module, require."""
@@ -322,7 +409,7 @@ def evaluate(c, checker=CHECKER):
            "demonstrandum": f"{D['module']}:{D['decl']}", "offered": f"{c['module']}:{c['decl']}",
            "evidence": {}, "reasons": [], "proof_verdict": None, "refutation_verdict": None}
     # ---- demonstrandum lock and descriptors
-    lkD, raw = lock(D["proj"], D["module"], D["decl"])
+    lkD, raw = yield req_lock(D["proj"], D["module"], D["decl"])
     rec["evidence"]["lock_cid"] = ket_put(raw)
     if lkD is None:
         rec["status"] = "lock-fail"; rec["reasons"].append("demonstrandum lock failed"); return rec
@@ -334,28 +421,26 @@ def evaluate(c, checker=CHECKER):
     if rec["reduces_to_True"]:
         rec["reasons"].append("type unfolds to True")
     if rec["custom_constants"]:
-        grc, gout = run(["python3", f"{SCRIPTS}/closure.py", D["proj"], D["module"],
-                         *rec["custom_constants"], "--json"])
+        reps, gout = yield req_closure(D["proj"], D["module"], rec["custom_constants"])
         rec["evidence"]["closure_cid"] = ket_put(gout)
-        try:
-            reps = json.loads(gout[gout.index("["):gout.rindex("]") + 1])
+        if reps is not None:
             rec["grounded"] = all(r["grounded"] for r in reps)
             rec["closure"] = {r["root"]: {"custom": len(r["custom"]), "grounded": r["grounded"],
                                           "axioms": r["axioms"], "opaque": r["opaque"]} for r in reps}
-        except Exception:
+        else:
             rec["grounded"] = False; rec["reasons"].append("closure survey failed")
     else:
         rec["grounded"] = True
     table = {**ANCHORS, **c.get("anchors", {})}
     rec["anchored"] = {}
-    for cc in rec["custom_constants"]:
-        bad = anchored(cc, table, rec)
+    bads = yield from parallel([anchored(cc, table, rec) for cc in rec["custom_constants"]])
+    for cc, bad in zip(rec["custom_constants"], bads):
         rec["anchored"][cc] = "anchored" if not bad else "; ".join(bad)
     rec["anchored_all"] = all(v == "anchored" for v in rec["anchored"].values())
     if not rec["anchored_all"]:
         rec["reasons"].append("unanchored " + str([k for k, v in rec["anchored"].items() if v != "anchored"]))
     if c.get("dedup_with"):
-        lk2, _ = lock(D["proj"], D["module"], c["dedup_with"])
+        lk2, _ = yield req_lock(D["proj"], D["module"], c["dedup_with"])
         rec["dedup"] = bool(lk2 and lk2["lock"] == lkD["lock"])
         rec["reasons"].append(f"dedup with {c['dedup_with']}: {'same lock' if rec['dedup'] else 'different lock'}")
     # ---- drift
@@ -368,23 +453,24 @@ def evaluate(c, checker=CHECKER):
     proof_ok = False
     if not c.get("refutation") or c.get("demonstrandum"):
         if c.get("demonstrandum"):
-            lkP, rawP = lock(c["proj"], c["module"], c["decl"])
+            lkP, rawP = yield req_lock(c["proj"], c["module"], c["decl"])
             rec["evidence"]["proof_lock_cid"] = ket_put(rawP)
             if lkP is None or lkP["lock"] != lkD["lock"]:
                 rec["proof_verdict"] = "rejected: lock mismatch"
         if rec["proof_verdict"] is None:
-            _, ax, raw = axioms(c["proj"], c["module"], c["decl"])
+            ax, raw = yield req_axioms(c["proj"], c["module"], c["decl"])
             rec["evidence"]["axioms_cid"] = ket_put(raw); rec["axioms"] = ax["axioms"]
             rec["proof_verdict"] = axiom_verdict(ax)
         if rec["proof_verdict"] == "accepted" and c.get("checker_module"):
-            krc, kout = run(["lake", "env", checker, c["checker_module"]], cwd=c["proj"])
+            (krc, kout), _ = yield req_proc(("checker", c["proj"], c["checker_module"]),
+                                            ["lake", "env", checker, c["checker_module"]], c["proj"])
             rec["evidence"]["checker_cid"] = ket_put(kout); rec["checker_rc"] = krc
             if krc != 0:
                 rec["proof_verdict"] = "rejected: lean4checker"
         proof_ok = rec["proof_verdict"] == "accepted"
         for m in c["mutants"]:
-            mrc, mout = run(["python3", f"{SCRIPTS}/hyp_mutant.py", c["proj"], m["file"],
-                             "--delete", m["delete"]])
+            (mrc, mout), _ = yield req_proc(("mutant", c["proj"], m["file"], m["delete"]),
+                                            ["python3", f"{SCRIPTS}/hyp_mutant.py", c["proj"], m["file"], "--delete", m["delete"]], None)
             rec["evidence"][f"mutant_{m['delete'].strip()}"] = ket_put(mout)
             rec.setdefault("mutants", []).append({"delete": m["delete"], "killed": mrc == 0})
             if mrc != 0:
@@ -394,20 +480,20 @@ def evaluate(c, checker=CHECKER):
     if c.get("refutation"):
         rb = c["refutation"]
         # the declaration D itself may carry a sorry body; record that verdict too
-        _, axD, rawD = axioms(D["proj"], D["module"], D["decl"])
+        axD, rawD = yield req_axioms(D["proj"], D["module"], D["decl"])
         rec["evidence"]["axioms_cid"] = ket_put(rawD); rec["axioms"] = axD["axioms"]
         rec["proof_verdict"] = axiom_verdict(axD)
-        src, sout = run(["python3", f"{SCRIPTS}/refute_check.py", c["proj"], rb["module"],
-                         rb["decl"], D["module"], D["decl"], "--json"])
+        shape, sout = yield req_refute(c["proj"], rb["module"], rb["decl"], D["module"], D["decl"])
         rec["evidence"]["refutation_shape_cid"] = ket_put(sout)
-        if src != 0:
+        if shape is None or not shape["ok"]:
             rec["refutation_verdict"] = "rejected: shape"
         else:
-            _, rax, rraw = axioms(c["proj"], rb["module"], rb["decl"])
+            rax, rraw = yield req_axioms(c["proj"], rb["module"], rb["decl"])
             rec["evidence"]["refutation_cid"] = ket_put(rraw)
             rec["refutation_verdict"] = axiom_verdict(rax)
             if rec["refutation_verdict"] == "accepted" and c.get("checker_module"):
-                krc, kout = run(["lake", "env", checker, c["checker_module"]], cwd=c["proj"])
+                (krc, kout), _ = yield req_proc(("checker", c["proj"], c["checker_module"]),
+                                                ["lake", "env", checker, c["checker_module"]], c["proj"])
                 rec["evidence"]["checker_cid"] = ket_put(kout); rec["checker_rc"] = krc
                 if krc != 0:
                     rec["refutation_verdict"] = "rejected: lean4checker"
@@ -455,8 +541,8 @@ def main() -> int:
     controls = [c for c in CONTROLS if only is None or c["id"] in only]
     results, all_ok = [], True
     os.makedirs(os.path.join(ROOT, "claims"), exist_ok=True)
-    for c in controls:
-        rec = evaluate(c)
+    recs = run_controls(controls)
+    for c, rec in zip(controls, recs):
         misses = meets(rec, c["require"])
         rec["ok"] = not misses
         all_ok &= rec["ok"]
@@ -481,12 +567,13 @@ def main() -> int:
                "controls": results, "pass": all_ok}
         emit(os.path.join(CALIB, "RESULTS.json"), out)
     outcome = f"{'PASS' if all_ok else 'FAIL'} {sum(r['ok'] for r in results)}/{len(results)}"
-    print("calibration:", outcome, "controls at required outcome" + (" (check mode: nothing written)" if CHECK else ""))
+    shape = f"{STATS['waves']} waves, {STATS['lean']} lean processes, {STATS['proc']} checker/mutant processes"
+    print("calibration:", outcome, "controls at required outcome" + (" (check mode: nothing written)" if CHECK else ""), f"[{shape}]")
     rc = 0 if all_ok else 1
     if CHECK:
         rc = max(rc, check_report("calibrate"))
     if only is None:
-        record_run("calibrate", outcome + (" clean" if CHECK and not DIFFS else f" {len(DIFFS)} diffs" if CHECK else ""), t0)
+        record_run("calibrate", outcome + (" clean" if CHECK and not DIFFS else f" {len(DIFFS)} diffs" if CHECK else ""), t0, shape)
     return rc
 
 

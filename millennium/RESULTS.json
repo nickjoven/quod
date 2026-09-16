@@ -35,9 +35,9 @@
    "demonstrandum": "Problems.PVersusNP.Millennium:Millennium.clay_prize_p_versus_np",
    "offered": "Problems.PVersusNP.Millennium:Millennium.clay_prize_p_versus_np",
    "evidence": {
-    "lock_cid": "23a727f4cd5885748005b4246fea5312d141dc3fe43a40f5a50414bea6266710",
-    "closure_cid": "fc8ed4a203d1a861ea859a0c6233ea956000caf06d654cd735efdcbbbb73b751",
-    "axioms_cid": "00cdac2c33c672641fa9eed23311feba1562065b496475f5ceb4ec193d35e6d9"
+    "lock_cid": "4d3780d3a1ceaf9616afdfe3b904f16ca9286216a512976f481af06da3913553",
+    "closure_cid": "d805fef0022ec05ab2efeeb532d02388fd8a0277bac18dbc6e7c1a27f6bf389e",
+    "axioms_cid": "9ebb7bff6e56a7804d35dda864e3795a7353424d38d0ffce6b456ad1f4ed2d68"
    },
    "reasons": [
     "unanchored ['Millennium.ClayPVersusNPResolution']"
@@ -79,13 +79,13 @@
    "demonstrandum": "Problems.RiemannHypothesis.Millennium:Millennium.clay_prize_riemann_hypothesis",
    "offered": "Problems.RiemannHypothesis.Millennium:Millennium.clay_prize_riemann_hypothesis",
    "evidence": {
-    "lock_cid": "ef1d3f1fad039192928135489d5910b4ee18cc023e682a39ba8fc6187428b0e5",
-    "closure_cid": "4eaafce5e8773557785aa3b5f181cb00b9464ee927e0e4f737650f2985f0115b",
-    "anchor_shape_Millennium.ClayRiemannHypothesis": "91db2e47ca6e8857d9af926c6c3a8635a68346aea3ed489976e6b3cd012df408",
-    "anchor_axioms_Millennium.ClayRiemannHypothesis": "5faba01c68e5f6a2312151f21a2b512d5ef4854fc1039ce1f3f8bcc5aa07d99a",
-    "anchor_shape_Millennium.ClayRiemannHypothesis.Formulations.RealPart": "7156fce35386705798409f6aab2663b74dc8d03a3195f5dc8547f4ccd3c628d3",
-    "anchor_axioms_Millennium.ClayRiemannHypothesis.Formulations.RealPart": "78b023895d360e077b3912cdea824ab0b8c91e6da9d88f051e187f2128cc2a8f",
-    "axioms_cid": "5122189b2352e0b2c0e90375ce9a0f396a157cf5a215e258f6191a3fabf70e9a"
+    "lock_cid": "b021afe061bc8e962cf7f808d26db3e7c6deab285da19526a5d6d80fd86c9593",
+    "closure_cid": "a7d9c3922f2371abc018740a79b09bec645c63ee8a29bab339fd4c602573def5",
+    "anchor_shape_Millennium.ClayRiemannHypothesis": "e5ee10239c478100b55cc1adf795fc077b94733bf424392764999e7227a3e4c5",
+    "anchor_axioms_Millennium.ClayRiemannHypothesis": "aff3caf4401a4ea2fa2ac6397d58d4828ab246f3755c5c587f0ab09699ca8e43",
+    "anchor_shape_Millennium.ClayRiemannHypothesis.Formulations.RealPart": "9c6e510e8ee0d270b993d0048b1bc60ce89122c0bb58be2f3f20d95f15c31c3b",
+    "anchor_axioms_Millennium.ClayRiemannHypothesis.Formulations.RealPart": "9cb8a3e204cb26b95bb23bb8cf4e1c18b4816acd3055cc6948be02d9b6fa63a4",
+    "axioms_cid": "c62f5f4e374310b593c43a0fb973d66ed0aef52a66841402551e79dbd9f175fb"
    },
    "reasons": [],
    "proof_verdict": "incomplete: sorry",
@@ -125,9 +125,9 @@
    "demonstrandum": "Problems.NavierStokes.Millennium:MillenniumNavierStokes.clay_prize_navier_stokes",
    "offered": "Problems.NavierStokes.Millennium:MillenniumNavierStokes.clay_prize_navier_stokes",
    "evidence": {
-    "lock_cid": "8a3593f25b5ee69234099e46f90cb8969dadd8266f28d9602815c6cef5bfe89c",
-    "closure_cid": "2014e85a0ffa71e519c337ffe167c9e1701c575ab2f7ad26566a236795763a13",
-    "axioms_cid": "d09a234d53d34dac479179617cb68509275417f15a51761d8c9f87d236df5b2a"
+    "lock_cid": "3c2a5eca4631334898f93a2814de8f625d7ba1de33710739199999a569d68e57",
+    "closure_cid": "53d5b7dd420c8aa1909ee142b4cdb95743f3835b885b210a6668dcb56d685f38",
+    "axioms_cid": "245b213714e7f2bb1163e08fcd30385638c6771689ea917aa612618980b5593f"
    },
    "reasons": [
     "unanchored ['MillenniumNavierStokes.ClayNavierStokes']"
@@ -169,9 +169,9 @@
    "demonstrandum": "Problems.Hodge.Millennium:MillenniumHodge.clay_prize_hodge_conjecture",
    "offered": "Problems.Hodge.Millennium:MillenniumHodge.clay_prize_hodge_conjecture",
    "evidence": {
-    "lock_cid": "8b346d0b017c1590029c26d5fe79c22c9ca16d5cbc6ac94583490b3e9ed1abd6",
-    "closure_cid": "307b2707a645f46eb98f20df4ccbae5531ae24c1cea880dce44ea039cff14eab",
-    "axioms_cid": "d1b620bc4b088c14b0ed0d9895ccf19acde507b163efd973a3afcdc9348b9f80"
+    "lock_cid": "2f030762c9b6465900318090a6242c503edaac45cac0ad3fb8b1756ed77c907f",
+    "closure_cid": "c051025e07f19490b8e4fabf121b89eaf2965022c47aa6ca3b95d605ebc243fa",
+    "axioms_cid": "54244323c11540d799586e9234cbf67d74a3cce1ddc7a6b65398cacff4cfedd3"
    },
    "reasons": [
     "unanchored ['MillenniumHodge.ClayHodge']"
@@ -213,9 +213,9 @@
    "demonstrandum": "Problems.BirchSwinnertonDyer.Millennium:MillenniumBirchSwinnertonDyer.clay_prize_birch_swinnerton_dyer",
    "offered": "Problems.BirchSwinnertonDyer.Millennium:MillenniumBirchSwinnertonDyer.clay_prize_birch_swinnerton_dyer",
    "evidence": {
-    "lock_cid": "2e5d566e1b689fd61c4b75ef9076c8437d6e03e6179cf9b6d83711e0b7c10ade",
-    "closure_cid": "7f8d748c077ffd607197904d064350fbabbb2449fd5cc5632becb615b557c951",
-    "axioms_cid": "26925037b16b306faf729081c1321c2c0ec7b818bef43062e9212fd947b46d91"
+    "lock_cid": "4b5ae20adc9ac880ef77062b5af3e36c26883d87e5fcd5cd240657158e548845",
+    "closure_cid": "3ad6c06009f97679116cf015314b424d7c7a50906b556936f4ad91d95b47038f",
+    "axioms_cid": "adab9a43da5f091d3e7e511c6e872b192ecf756850d87abfef03fcaf9fe8831e"
    },
    "reasons": [
     "unanchored ['MillenniumBirchSwinnertonDyer.ClayBirchSwinnertonDyer']"
@@ -257,9 +257,9 @@
    "demonstrandum": "Problems.YangMills.HamiltonianSpectrum:MillenniumYangMills.clay_prize_yang_mills",
    "offered": "Problems.YangMills.HamiltonianSpectrum:MillenniumYangMills.clay_prize_yang_mills",
    "evidence": {
-    "lock_cid": "f8443cb3a3f917d9987278f14557458451dd82640e5750f418ad6cb5aea2a0ff",
-    "closure_cid": "adbdcb5c9f8a21a7927e881cf64f4d030d7f55a436a34ecd2fe0b67422c58064",
-    "axioms_cid": "e0189ea1f6db6b3168994c3bdd9b3e5681af054d7003a480d4c6cb1a4d74bf17"
+    "lock_cid": "b948325e6c9ff5dd8249c326714a8303723ba27ca20c051f59d9edb1989e4336",
+    "closure_cid": "c5ba772c338a708438eea10626d885acb0fe5833934fb966be2018e298ca586c",
+    "axioms_cid": "f3ff86316252206fd090a781d91e5dce94089ad30e1370c60495a0423c4ec94c"
    },
    "reasons": [
     "unanchored ['MillenniumYangMills.ClayYangMills']"
@@ -301,9 +301,9 @@
    "demonstrandum": "Problems.Poincare.Millennium:MillenniumPoincare.clay_prize_poincare_conjecture",
    "offered": "Problems.Poincare.Millennium:MillenniumPoincare.clay_prize_poincare_conjecture",
    "evidence": {
-    "lock_cid": "13862cee7afdfe78f4ba7ce4bc7e465c8cff448689a849282526f3ed3cc45521",
-    "closure_cid": "81bb40d790727cb48110c9f00fd3934df7005f5b69dea62a4f0b7f384b1ff4c1",
-    "axioms_cid": "aa24c96235bb813b6340514f949f55cc4e0d2e3f26e5d69ba75eb7f75ca34414"
+    "lock_cid": "7db24bc6e3e9616e78720be6fc134f54b699f269888135df7a940aa2aebff507",
+    "closure_cid": "ef47a253622c3a39fe3405501bc683519f63899aaac69e757d57bee25c684074",
+    "axioms_cid": "bd282ddd3306a3789dde6d03af9f1ff83d9f660fa9abee010fed3fcc70352576"
    },
    "reasons": [
     "unanchored ['MillenniumPoincare.ClayPoincareConjecture']"

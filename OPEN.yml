@@ -100,7 +100,7 @@
     proves/anchors/refutes edges; the "corpus" is CIDs referenced from yml.
 - id: Q-13
   severity: medium
-  status: open
+  status: closed 2026-09-16 scripts/leanbatch.py + run_controls waves; full run 419 s / 10 waves / 33 Lean processes (was 807 s / 99 processes on 2026-09-15); full --check 422 s clean; per-tool JSON output identical to the previous versions on eight inputs
   title: runtime scales per check, not per module
   detail: 10 controls take 9m36s because every gate spawns a Lean process
     that imports Mathlib. Hundreds of claims need one Lean process per
