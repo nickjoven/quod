@@ -52,6 +52,8 @@ runtime. Restart support limits lost BDF work, not total compute time.
 ## Machine setup and launch boundary
 
 The machine-specific unit is `tools/restart_vacuum/vacuum-restart.service`.
+`restart-machine-setup.json` records the checked registration commit, installed
+service links, launch-guard test and empty replacement database inventory.
 It uses `/home/nick/codex/vacuum-venv/bin/python`, persistent state under
 `/home/nick/codex/vacuum-state/replacement`, and the registration commit in
 `/home/nick/codex/vacuum-state/service.env`. User lingering is enabled, allowing
