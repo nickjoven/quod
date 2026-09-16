@@ -3,16 +3,20 @@ import argparse
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import hashlib
 import os
 from pathlib import Path
+import sqlite3
 import threading
 import time
+import zlib
 from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RUN = ROOT / 'research/vacuum-spectrum/selected-run/index.json'
 MONITOR = Path('/tmp/quod-vacuum-completion-monitor/status.json')
+RESTART = Path('/home/nick/codex/vacuum-state/replacement/run.sqlite3')
 TICKS = os.sysconf('SC_CLK_TCK')
 PAGE = os.sysconf('SC_PAGE_SIZE')
 
@@ -36,9 +40,65 @@ def read_json(path):
         return {}, type(exc).__name__
 
 
+def restart_snapshot(path, running):
+    """Read committed telemetry in one WAL snapshot; never acquire the writer lock.
+
+    Only small journal metadata and terminal records are read, not BDF arrays.
+    This is operational visibility, not a full evidence audit or numerical gate.
+    """
+    db = None
+    try:
+        db = sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True, timeout=.1)
+        db.execute('PRAGMA query_only=ON')
+        db.execute('BEGIN')
+        def record(key):
+            row = db.execute('SELECT sha,payload FROM records WHERE key=?', (key,)).fetchone()
+            if row is None:
+                return None
+            raw = zlib.decompress(row[1])
+            if hashlib.sha256(raw).hexdigest() != row[0]:
+                raise ValueError('record checksum mismatch')
+            return json.loads(raw)
+        spec = record('spec')
+        cells = spec['schedule']['cells']
+        keys = [r[0] for r in db.execute('SELECT key FROM records')]
+        finished = {int(k.split('/')[1]) for k in keys if k.startswith('cell/')}
+        attempts = sum(k.startswith('attempt/') for k in keys)
+        completion = record('completion')
+        event_row = db.execute('SELECT body FROM events ORDER BY seq DESC LIMIT 1').fetchone()
+        latest = json.loads(event_row[0]) if event_row else None
+        # Journal progress holds scalar telemetry; never decompress large BDF state.
+        checkpoint_row = db.execute("SELECT body FROM events WHERE CAST(body AS TEXT) LIKE '%\"key\":\"bdf/%' ORDER BY seq DESC LIMIT 1").fetchone()
+        checkpoint = json.loads(checkpoint_row[0]) if checkpoint_row else None
+        count = db.execute("SELECT COUNT(*) FROM events WHERE CAST(body AS TEXT) LIKE '%\"key\":\"bdf/%'").fetchone()[0]
+        def age(event):
+            return max(0, time.time() - datetime.fromisoformat(event['utc']).timestamp()) if event else None
+        next_index = next((i for i in range(len(cells)) if i not in finished), None)
+        progress = dict(checkpoint['progress']) if checkpoint else None
+        if progress:
+            cell, slot = checkpoint['key'].split('/')[1:]
+            cell = int(cell); slot = int(slot)
+            progress.update(cell=cells[cell]['id'], slot=slot,
+                            grid=cells[cell]['grids'][slot // len(spec['schedule']['tolerances'])],
+                            tolerance=spec['schedule']['tolerances'][slot % len(spec['schedule']['tolerances'])],
+                            current=cell == next_index and 'raw/' + checkpoint['key'][4:] not in keys)
+        return dict(source='restart', state='complete' if completion else 'running' if running else 'stopped' if attempts else 'ready',
+                    selected=len(cells), completed=len(finished), active=[cells[next_index]['id']] if next_index is not None and attempts else [],
+                    checkpoints=count, checkpoint_age=age(checkpoint), event_age=age(latest),
+                    last_event=latest['key'] if latest else None, attempts=attempts, recoveries=max(0, attempts-1),
+                    progress=progress, completion=completion, error=None)
+    except (OSError, sqlite3.Error, ValueError, KeyError, TypeError, IndexError, zlib.error) as exc:
+        return dict(source='restart', state='unavailable', selected=None, completed=0, active=[],
+                    checkpoints=0, checkpoint_age=None, error=type(exc).__name__)
+    finally:
+        if db is not None:
+            db.close()
+
+
 class Sampler:
-    def __init__(self, pids):
+    def __init__(self, pids, database=None):
         self.pids = pids
+        self.database = database
         self.previous = {}
         self.lock = threading.Lock()
 
@@ -61,7 +121,10 @@ class Sampler:
                 # Only identify known scripts; never expose command arguments or environment.
                 args = (entry / 'cmdline').read_bytes().split(b'\0')
                 scripts = [Path(os.fsdecode(a)).name for a in args[1:] if a.endswith(b'.py')]
-                role = ('vacuum solver' if 'vacuum_registered_run.py' in scripts else
+                restart = any(Path(os.fsdecode(a)).parts[-3:] == ('tools', 'restart_vacuum', 'runner.py') for a in args[1:])
+                aquarium = any(Path(os.fsdecode(a)).parts[-3:] == ('tools', 'liveness', 'server.py') for a in args[1:])
+                role = ('vacuum solver' if restart or 'vacuum_registered_run.py' in scripts else
+                        'aquarium' if aquarium else
                         'completion monitor' if 'vacuum_completion_monitor.py' in scripts else '')
                 if self.pids and pid not in self.pids and not role:
                     continue
@@ -77,6 +140,11 @@ class Sampler:
                 continue  # Process exit or inaccessible entry during sampling.
         self.previous = current
         rows.sort(key=lambda r: (not bool(r['role']), -(r['cpu'] or 0), r['pid']))
+        if self.database is not None:
+            run = restart_snapshot(self.database, any(p['role'] == 'vacuum solver' and p['state'] not in ('Z', 'T', 't') for p in rows))
+            return dict(observed_utc=datetime.now(timezone.utc).isoformat(), processes=rows,
+                        missing_pids=sorted(set(self.pids) - {r['pid'] for r in rows}), run=run,
+                        monitor=dict(phase='persistent service', heartbeat_age=None, error=None))
         run, run_error = read_json(RUN)
         monitor, monitor_error = read_json(MONITOR)
         cells = run.get('cells', [])
@@ -132,8 +200,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8765)
     parser.add_argument('--pid', type=int, action='append', default=[], help='Filter to these PIDs plus vacuum processes; repeatable')
+    parser.add_argument('--database', type=Path, default=RESTART, help='Restart database, opened read-only')
+    parser.add_argument('--legacy', action='store_true', help='Read the historical selected-run index instead')
     args = parser.parse_args()
-    server = ThreadingHTTPServer(('127.0.0.1', args.port), handler(Sampler(args.pid)))
+    server = ThreadingHTTPServer(('127.0.0.1', args.port), handler(Sampler(args.pid, None if args.legacy else args.database)))
     print(f'Liveness → http://localhost:{server.server_port}', flush=True)
     try:
         server.serve_forever()

@@ -1,0 +1,14 @@
+[Unit]
+Description=Read-only vacuum recovery aquarium
+
+[Service]
+Type=simple
+WorkingDirectory=/home/nick/codex/quod
+ExecStart=/home/nick/codex/vacuum-venv/bin/python /home/nick/codex/quod/tools/liveness/server.py --port 8765
+Restart=on-failure
+RestartSec=5
+Nice=15
+UMask=0077
+
+[Install]
+WantedBy=default.target
