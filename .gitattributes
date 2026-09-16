@@ -1,0 +1,3 @@
+# Append-only ledgers: union merge concatenates both sides instead of conflicting.
+LAWCHANGES.md merge=union
+RUNS.md merge=union

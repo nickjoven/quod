@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""registry_import.py [--no-ket]
+"""registry_import.py [--no-ket] [--check]
+
+  --check   recompute and DIFF against claims/millennium/*.yml and
+            millennium/RESULTS.json; write nothing; exit 2 on any difference.
 
 Imports the Millennium registry (millennium/PIN.yml) as claims: runs the same
 gates as calibrate.evaluate on each `clay_prize_*` declaration at the
@@ -35,6 +38,11 @@ def module_of(decl):
 
 
 def main() -> int:
+    bad = [a for a in sys.argv[1:] if a not in ("--no-ket", "--check")]
+    if bad:
+        print(f"registry_import.py: unknown argument {bad[0]!r}\n" + __doc__); sys.exit(2)
+    C.preflight(REG, CHECKER)
+    t0 = C.time.time()
     pin = yaml.safe_load(open(os.path.join(MILL, "PIN.yml")))
     os.makedirs(os.path.join(ROOT, "claims", "millennium"), exist_ok=True)
     results, ok = [], True
@@ -57,12 +65,15 @@ def main() -> int:
                  "descriptors": {k: rec.get(k) for k in ("hypotheses", "custom_constants", "grounded",
                                                           "anchored", "reduces_to_True", "closure") if k in rec},
                  "reasons": rec["reasons"], "evidence": rec["evidence"]}
-        with open(os.path.join(ROOT, "claims", "millennium", f"{slug}.yml"), "w") as f:
-            yaml.safe_dump(claim, f, sort_keys=False, allow_unicode=True)
-    with open(os.path.join(MILL, "RESULTS.json"), "w") as f:
-        json.dump({"pin": pin, "claims": results, "all_locked": ok}, f, indent=1)
-    print("registry import:", "OK" if ok else "LOCK FAILURES", f"({len(results)} declarations)")
-    return 0 if ok else 1
+        C.emit(os.path.join(ROOT, "claims", "millennium", f"{slug}.yml"), claim)
+    C.emit(os.path.join(MILL, "RESULTS.json"), {"pin": pin, "claims": results, "all_locked": ok})
+    outcome = f"{'OK' if ok else 'LOCK FAILURES'} {len(results)} declarations"
+    print("registry import:", outcome + (" (check mode: nothing written)" if C.CHECK else ""))
+    rc = 0 if ok else 1
+    if C.CHECK:
+        rc = max(rc, C.check_report("registry_import"))
+    C.record_run("registry_import", outcome + (" clean" if C.CHECK and not C.DIFFS else f" {len(C.DIFFS)} diffs" if C.CHECK else ""), t0)
+    return rc
 
 
 if __name__ == "__main__":

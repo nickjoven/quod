@@ -31,9 +31,19 @@ tools with `--no-ket` and the claim files carry `null` evidence CIDs.
 
 ## Running
 
-    python3 scripts/calibrate.py --only N2,N9 --no-ket   # smoke, ~2 min (Q-23: always first)
-    python3 scripts/calibrate.py                          # full set, ~15 min, PASS 12/12 expected
-    python3 scripts/registry_import.py                    # seven registry demonstranda, ~4 min
+    export PATH="$HOME/.elan/bin:$PATH"     # a non-login shell has no lake; the runner refuses to start without it
+    make gates                              # law, append-only, message, claims gates; seconds; run before every commit
+    make smoke                              # two controls, recompute-and-diff, writes nothing, ~2 min (Q-23: always first)
+    make check                              # full set recomputed and diffed against the recorded files, ~15 min
+    python3 scripts/calibrate.py            # full set, WRITES claims/*.yml + calib/RESULTS.json, PASS 12/12 expected
+    make check-registry                     # Millennium import recomputed and diffed, ~4 min
+    python3 scripts/registry_import.py      # seven registry demonstranda, WRITES claims/millennium + millennium/RESULTS.json
+
+Every full pass (run or check) appends one line to RUNS.md with the
+runner's sha256; that line is the evidence that a recorded status was
+computed by the pinned runner. Editing anything under scripts/ or a pin
+file goes red at the law gate until `make law-pin N=<next> WHY=<file>` is
+run LAST (it hashes the checkers themselves).
 
 Per-declaration tools, all `<project_dir> <Module> <Decl>`-shaped:
 `lock.py` (canonical type, lock, binders, custom constants),
@@ -55,14 +65,13 @@ Per-declaration tools, all `<project_dir> <Module> <Decl>`-shaped:
 
 ## Next work, in order
 
-1. Q-10: guard the claim files (recompute-and-diff mode, LAW pin of
-   `scripts/*.py`, append-only ledgers ported from proslambenomenos).
-2. Q-13: one Lean process per module for all checks; the run is 15 min
-   for 12 controls and will not scale.
-3. Anchor descriptors for the six un-anchored Clay wrappers where the
+1. Q-13: one Lean process per module for all checks; the run is 13-15 min
+   for 12 controls and will not scale. (Q-10 landed 2026-09-15: see
+   LAWCHANGES.md, RUNS.md, scripts/check_*.py, `calibrate.py --check`.)
+2. Anchor descriptors for the six un-anchored Clay wrappers where the
    registry offers Iff theorems among its own formulations (they end in
    registry definitions, not Mathlib names; that is the recorded state).
-4. Q-5: generate the gloss from the lock; sieve dimension for fidelity.
+3. Q-5: generate the gloss from the lock; sieve dimension for fidelity.
 
 ## Owner decisions on record
 

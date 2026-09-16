@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""calibrate.py [--no-ket] [--only ID[,ID..]]
+"""calibrate.py [--no-ket] [--only ID[,ID..]] [--check] [--smoke]
+
+  --check   recompute everything and DIFF against the recorded claims/*.yml and
+            calib/RESULTS.json; write nothing; exit 2 on any difference (Q-10)
+  --smoke   = --only N2,N9 --no-ket --check: two controls, ~2 min, before any
+            full run (Q-23)
+  Unknown arguments are an error (the runner used to run the full set on any
+  argv, e.g. --help). A missing toolchain aborts before any file is touched.
 
 Runs the calibration set under SEMANTICS.md against the calib/ project and
 COMPUTES, for every control, the status of its demonstrandum and the
@@ -23,7 +30,7 @@ Descriptors (computed, never affect status): hypotheses, custom_constants,
 grounded, anchored (per constant, with the gate's reason), reduces_to_True,
 registry_match, dedup, mutants.
 """
-import json, os, subprocess, sys, yaml
+import hashlib, json, os, socket, subprocess, sys, time, yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CALIB = os.path.join(ROOT, "calib")
@@ -31,7 +38,115 @@ JIN = os.path.join(CALIB, "jin", "Lean")
 CHECKER = os.path.join(CALIB, "lean4checker", ".lake", "build", "bin", "lean4checker")
 SCRIPTS = os.path.join(ROOT, "scripts")
 KET_HOME = os.environ.get("KET_HOME", os.path.expanduser("~/code/handoffs/.ket"))
-USE_KET = "--no-ket" not in sys.argv
+FLAGS = {"--no-ket", "--only", "--check", "--smoke"}
+SMOKE = "--smoke" in sys.argv
+USE_KET = "--no-ket" not in sys.argv and not SMOKE
+CHECK = "--check" in sys.argv or SMOKE
+DIFFS = []   # --check: every difference between the recorded files and the recompute
+
+
+def parse_args(argv):
+    """Strict: any argument outside FLAGS is an error. Returns the --only set or None."""
+    only, i = None, 1
+    while i < len(argv):
+        a = argv[i]
+        if a == "--only":
+            if i + 1 >= len(argv):
+                print("calibrate.py: --only needs ID[,ID..]"); sys.exit(2)
+            only = set(argv[i + 1].split(",")); i += 2; continue
+        if a not in FLAGS:
+            print(f"calibrate.py: unknown argument {a!r}\n" + __doc__); sys.exit(2)
+        i += 1
+    if SMOKE:
+        only = {"N2", "N9"}
+    return only
+
+
+def preflight(proj, checker):
+    """Refuse to run (exit 2) unless lake answers inside the project and the
+    lean4checker binary exists: a broken toolchain must never reach the files."""
+    try:
+        r = subprocess.run(["lake", "--version"], cwd=proj, capture_output=True, text=True)
+        err = "" if r.returncode == 0 else (r.stderr or r.stdout).strip() or f"rc {r.returncode}"
+    except FileNotFoundError:
+        err = "lake not found (is ~/.elan/bin on PATH?)"
+    if err:
+        print(f"preflight failed: `lake --version` in {proj}: {err}"); sys.exit(2)
+    if not os.path.exists(checker):
+        print(f"preflight failed: lean4checker not built at {checker}"); sys.exit(2)
+
+
+def _strip_evidence(o):
+    if isinstance(o, dict):
+        return {k: _strip_evidence(v) for k, v in o.items() if k != "evidence"}
+    if isinstance(o, list):
+        return [_strip_evidence(v) for v in o]
+    return o
+
+
+def diff_obj(rec, cur, path=""):
+    """Differences between a recorded object and a recomputed one, as strings."""
+    out = []
+    if isinstance(rec, dict) and isinstance(cur, dict):
+        for k in sorted(set(rec) | set(cur)):
+            if k not in rec:
+                out.append(f"{path}.{k}: absent in the record, computed {cur[k]!r}")
+            elif k not in cur:
+                out.append(f"{path}.{k}: recorded {rec[k]!r}, absent in the recompute")
+            else:
+                out += diff_obj(rec[k], cur[k], f"{path}.{k}")
+    elif isinstance(rec, list) and isinstance(cur, list):
+        if len(rec) != len(cur):
+            out.append(f"{path}: recorded {len(rec)} items, computed {len(cur)}")
+        for i, (a, b) in enumerate(zip(rec, cur)):
+            out += diff_obj(a, b, f"{path}[{i}]")
+    elif rec != cur:
+        out.append(f"{path}: recorded {rec!r} != computed {cur!r}")
+    return out
+
+
+def emit(path, obj):
+    """Write `obj` to `path` (yaml or json by extension), or in --check mode
+    diff it against what is recorded there and write nothing. Evidence CIDs
+    are compared only when the ket store is in use (they are null otherwise)."""
+    rel = os.path.relpath(path, ROOT)
+    if CHECK:
+        if not os.path.exists(path):
+            DIFFS.append(f"{rel}: not recorded"); return
+        with open(path) as f:
+            rec = yaml.safe_load(f) if path.endswith(".yml") else json.load(f)
+        cur = json.loads(json.dumps(obj))
+        if not USE_KET:
+            rec, cur = _strip_evidence(rec), _strip_evidence(cur)
+        DIFFS.extend(f"{rel}{d}" for d in diff_obj(rec, cur))
+        return
+    with open(path, "w") as f:
+        if path.endswith(".yml"):
+            yaml.safe_dump(obj, f, sort_keys=False, allow_unicode=True)
+        else:
+            json.dump(obj, f, indent=1)
+
+
+def record_run(tool, outcome, t0, note=""):
+    """Append one line to RUNS.md (append-only ledger): when, which runner
+    (by hash), what it found, how long, where."""
+    me = hashlib.sha256(open(os.path.abspath(sys.argv[0]), "rb").read()).hexdigest()[:12]
+    line = " | ".join([time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)), tool,
+                       "check" if CHECK else "run", f"runner=sha256:{me}", outcome,
+                       str(int(time.time() - t0)), socket.gethostname(), note]).rstrip(" |")
+    with open(os.path.join(ROOT, "RUNS.md"), "a") as f:
+        f.write(line + "\n")
+
+
+def check_report(tool):
+    """--check: print every difference; return 2 if any, else 0."""
+    if DIFFS:
+        print(f"{tool} check: {len(DIFFS)} difference(s) between the recorded files and the recompute")
+        for d in DIFFS:
+            print(f"  {d}")
+        return 2
+    print(f"{tool} check: clean (recorded files equal the recompute)")
+    return 0
 
 # anchor NOMINATIONS: custom constant -> (project, module, anchor decl). Verified by
 # anchor_check.py (shape) + axiom gate + recursion through the rhs (N6, N7).
@@ -334,10 +449,9 @@ def meets(rec, req):
 
 
 def main() -> int:
-    only = None
-    for i, a in enumerate(sys.argv):
-        if a == "--only" and i + 1 < len(sys.argv):
-            only = set(sys.argv[i + 1].split(","))
+    only = parse_args(sys.argv)
+    preflight(CALIB, CHECKER)
+    t0 = time.time()
     controls = [c for c in CONTROLS if only is None or c["id"] in only]
     results, all_ok = [], True
     os.makedirs(os.path.join(ROOT, "claims"), exist_ok=True)
@@ -361,16 +475,19 @@ def main() -> int:
                                                           "anchored", "reduces_to_True", "registry_match",
                                                           "dedup", "mutants") if k in rec},
                  "controls": [c["polarity"]], "reasons": rec["reasons"], "evidence": rec["evidence"]}
-        with open(os.path.join(ROOT, "claims", f"{c['id'].lower()}.yml"), "w") as f:
-            yaml.safe_dump(claim, f, sort_keys=False, allow_unicode=True)
+        emit(os.path.join(ROOT, "claims", f"{c['id'].lower()}.yml"), claim)
     if only is None:
         out = {"semantics": "SEMANTICS.md", "pins": {"crouzeix": {"lean": "v4.28.0", "mathlib": "8f9d9cff", "jin": "f9d5c8d"}},
                "controls": results, "pass": all_ok}
-        with open(os.path.join(CALIB, "RESULTS.json"), "w") as f:
-            json.dump(out, f, indent=1)
-    print("calibration:", "PASS" if all_ok else "FAIL",
-          f"({sum(r['ok'] for r in results)}/{len(results)} controls at required outcome)")
-    return 0 if all_ok else 1
+        emit(os.path.join(CALIB, "RESULTS.json"), out)
+    outcome = f"{'PASS' if all_ok else 'FAIL'} {sum(r['ok'] for r in results)}/{len(results)}"
+    print("calibration:", outcome, "controls at required outcome" + (" (check mode: nothing written)" if CHECK else ""))
+    rc = 0 if all_ok else 1
+    if CHECK:
+        rc = max(rc, check_report("calibrate"))
+    if only is None:
+        record_run("calibrate", outcome + (" clean" if CHECK and not DIFFS else f" {len(DIFFS)} diffs" if CHECK else ""), t0)
+    return rc
 
 
 if __name__ == "__main__":
