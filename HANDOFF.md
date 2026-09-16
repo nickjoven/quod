@@ -79,4 +79,5 @@ Per-declaration tools, all `<project_dir> <Module> <Decl>`-shaped:
 
 quod stays the name; lean4checker required for `proven`; one pin per
 subproject; other provers via sieve from the start; proof requires a
-demonstrandum (2026-09-06).
+demonstrandum (2026-09-06). When the program moves from calibration to
+working the problems themselves, Poincaré is first (2026-09-16).

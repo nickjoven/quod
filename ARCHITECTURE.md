@@ -377,6 +377,12 @@ Standing rule added the same day: every known problem is brought into
 view in OPEN.yml, with an id, a severity and a status. A gap that is
 known and unlisted is a defect of the ledger, not of the gap.
 
+5. Order of work on the problems (DECIDED 2026-09-16): when the program
+   moves from calibration to working the registry locks themselves,
+   begin with `clay_prize_poincare_conjecture`. Its wrapper is grounded
+   (closure survey, §7b) and unanchored (Q-21); the first work items are
+   its anchor descriptors and the reductions beneath its lock.
+
 Sources consulted: jinshanmu/CrouzeixConjecture (tip f9d5c8d, Lean/ pins);
 lean-dojo/LeanMillenniumPrizeProblems (README, pins); crouzeix-audit/
 LEDGER.md; gnosis and sieve READMEs; the AIX Millennium-claims account at
