@@ -1,0 +1,19 @@
+{
+  "registration_commit": "290e6374ba8293c75d11b5972ecd6833148f4c66",
+  "replacement_directory": "/home/nick/codex/vacuum-state/replacement",
+  "replacement_integrity": {
+    "events": 1,
+    "records": 1,
+    "journal_head": "1b0555e9a80987cb3b7cd735bf5a6709dd9822c37cbe9ed59feb2a1021a99ab7"
+  },
+  "replacement_attempts": 0,
+  "replacement_cells": 0,
+  "launch_marker_present": false,
+  "service_installed": "/home/nick/.config/systemd/user/vacuum-restart.service",
+  "service_enabled_link": "/home/nick/.config/systemd/user/default.target.wants/vacuum-restart.service",
+  "service_condition_test": "skipped; ConditionResult=no; ExecMainStartTimestamp empty",
+  "user_linger": "yes; confirmed by loginctl",
+  "historical_sources_and_selected_run": "unchanged from 7c6acd4",
+  "artifact_hashes": "all matched restart-evidence.json",
+  "actual_reboot_tested": false
+}
