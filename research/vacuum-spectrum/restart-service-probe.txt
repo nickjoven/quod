@@ -1,0 +1,11 @@
+Sep 15 23:26:01 NucBoxk11 systemd[228]: Started vacuum-restart-calibration.service - /home/nick/codex/vacuum-venv/bin/python /home/nick/codex/quod/tools/restart_vacuum/demonstrate.py /home/nick/codex/vacuum-state/calibration.
+Sep 15 23:26:02 NucBoxk11 python[9030]: Durable BDF checkpoint committed; injecting SIGKILL
+Sep 15 23:26:02 NucBoxk11 systemd[228]: vacuum-restart-calibration.service: Main process exited, code=killed, status=9/KILL
+Sep 15 23:26:02 NucBoxk11 systemd[228]: vacuum-restart-calibration.service: Failed with result 'signal'.
+Sep 15 23:26:02 NucBoxk11 systemd[228]: vacuum-restart-calibration.service: Consumed 1.481s CPU time.
+Sep 15 23:26:05 NucBoxk11 systemd[228]: vacuum-restart-calibration.service: Scheduled restart job, restart counter is at 1.
+Sep 15 23:26:05 NucBoxk11 systemd[228]: Started vacuum-restart-calibration.service - /home/nick/codex/vacuum-venv/bin/python /home/nick/codex/quod/tools/restart_vacuum/demonstrate.py /home/nick/codex/vacuum-state/calibration.
+Sep 15 23:26:06 NucBoxk11 python[9072]: {"cell": 1, "id": "SU2-restart-calibration", "outcome": "unresolved"}
+Sep 15 23:26:07 NucBoxk11 python[9072]: {"cell": 2, "id": "U1-restart-calibration", "outcome": "unresolved"}
+Sep 15 23:26:08 NucBoxk11 python[9072]: {"cells":2,"outcomes":{"unresolved":2},"registration_sha256":"f6f14b4b0ef7c83ef11d1397ed325858f1f699ea9c11af723004d7b2b6ad12e5","replay_scope":"stored arithmetic and evidence integrity; not execution authentication","scope":"calibration","status":"verified"}
+Sep 15 23:26:08 NucBoxk11 systemd[228]: vacuum-restart-calibration.service: Consumed 3.395s CPU time.

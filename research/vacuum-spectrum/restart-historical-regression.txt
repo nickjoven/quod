@@ -1,0 +1,198 @@
+.................E..EEEEE.EE........................E......................................................................................................................s...EEE.....................................................
+======================================================================
+ERROR: test_branch_remote_and_upstream_changes_drift_manifest (test_vacuum_completion_monitor.CompletionMonitorTests.test_branch_remote_and_upstream_changes_drift_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nick/codex/quod/scripts/test_vacuum_completion_monitor.py", line 36, in test_branch_remote_and_upstream_changes_drift_manifest
+    expected=monitor.manifest()
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 52, in manifest
+    'publication':publication_context(),
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 46, in publication_context
+    raise ValueError('publication requires one origin endpoint and a matching origin branch upstream')
+ValueError: publication requires one origin endpoint and a matching origin branch upstream
+
+======================================================================
+ERROR: test_drift_and_failure_cannot_trigger_finalization (test_vacuum_completion_monitor.CompletionMonitorTests.test_drift_and_failure_cannot_trigger_finalization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nick/codex/quod/scripts/test_vacuum_completion_monitor.py", line 54, in test_drift_and_failure_cannot_trigger_finalization
+    value,index=fixture()
+                ^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/test_vacuum_completion_monitor.py", line 13, in fixture
+    value=monitor.manifest()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 52, in manifest
+    'publication':publication_context(),
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 46, in publication_context
+    raise ValueError('publication requires one origin endpoint and a matching origin branch upstream')
+ValueError: publication requires one origin endpoint and a matching origin branch upstream
+
+======================================================================
+ERROR: test_existing_staged_work_prevents_publication (test_vacuum_completion_monitor.CompletionMonitorTests.test_existing_staged_work_prevents_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nick/codex/quod/scripts/test_vacuum_completion_monitor.py", line 91, in test_existing_staged_work_prevents_publication
+    value,index=fixture();index['state']='completed';index['attempted']=42
+                ^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/test_vacuum_completion_monitor.py", line 13, in fixture
+    value=monitor.manifest()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 52, in manifest
+    'publication':publication_context(),
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 46, in publication_context
+    raise ValueError('publication requires one origin endpoint and a matching origin branch upstream')
+ValueError: publication requires one origin endpoint and a matching origin branch upstream
+
+======================================================================
+ERROR: test_failed_verification_preserves_log_and_never_stages_or_pushes (test_vacuum_completion_monitor.CompletionMonitorTests.test_failed_verification_preserves_log_and_never_stages_or_pushes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nick/codex/quod/scripts/test_vacuum_completion_monitor.py", line 101, in test_failed_verification_preserves_log_and_never_stages_or_pushes
+    value,index=fixture(); index.update(state='completed',attempted=42,checkpoints=[])
+                ^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/test_vacuum_completion_monitor.py", line 13, in fixture
+    value=monitor.manifest()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 52, in manifest
+    'publication':publication_context(),
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 46, in publication_context
+    raise ValueError('publication requires one origin endpoint and a matching origin branch upstream')
+ValueError: publication requires one origin endpoint and a matching origin branch upstream
+
+======================================================================
+ERROR: test_interruption_stops_monitor_without_restarting_target (test_vacuum_completion_monitor.CompletionMonitorTests.test_interruption_stops_monitor_without_restarting_target)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nick/codex/quod/scripts/test_vacuum_completion_monitor.py", line 73, in test_interruption_stops_monitor_without_restarting_target
+    value,index=fixture()
+                ^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/test_vacuum_completion_monitor.py", line 13, in fixture
+    value=monitor.manifest()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 52, in manifest
+    'publication':publication_context(),
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 46, in publication_context
+    raise ValueError('publication requires one origin endpoint and a matching origin branch upstream')
+ValueError: publication requires one origin endpoint and a matching origin branch upstream
+
+======================================================================
+ERROR: test_only_complete_inventory_triggers_finalization (test_vacuum_completion_monitor.CompletionMonitorTests.test_only_complete_inventory_triggers_finalization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nick/codex/quod/scripts/test_vacuum_completion_monitor.py", line 43, in test_only_complete_inventory_triggers_finalization
+    value,index=fixture()
+                ^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/test_vacuum_completion_monitor.py", line 13, in fixture
+    value=monitor.manifest()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 52, in manifest
+    'publication':publication_context(),
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 46, in publication_context
+    raise ValueError('publication requires one origin endpoint and a matching origin branch upstream')
+ValueError: publication requires one origin endpoint and a matching origin branch upstream
+
+======================================================================
+ERROR: test_source_drift_stops_waiting_before_finalization (test_vacuum_completion_monitor.CompletionMonitorTests.test_source_drift_stops_waiting_before_finalization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nick/codex/quod/scripts/test_vacuum_completion_monitor.py", line 83, in test_source_drift_stops_waiting_before_finalization
+    value,index=fixture()
+                ^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/test_vacuum_completion_monitor.py", line 13, in fixture
+    value=monitor.manifest()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 52, in manifest
+    'publication':publication_context(),
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 46, in publication_context
+    raise ValueError('publication requires one origin endpoint and a matching origin branch upstream')
+ValueError: publication requires one origin endpoint and a matching origin branch upstream
+
+======================================================================
+ERROR: test_successful_finalization_uses_scoped_paths_after_all_checks (test_vacuum_completion_monitor.CompletionMonitorTests.test_successful_finalization_uses_scoped_paths_after_all_checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nick/codex/quod/scripts/test_vacuum_completion_monitor.py", line 119, in test_successful_finalization_uses_scoped_paths_after_all_checks
+    value,index=fixture(); index.update(state='completed',attempted=42,checkpoints=[{'path':'checkpoints/00-000.json.gz'}])
+                ^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/test_vacuum_completion_monitor.py", line 13, in fixture
+    value=monitor.manifest()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 52, in manifest
+    'publication':publication_context(),
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_completion_monitor.py", line 46, in publication_context
+    raise ValueError('publication requires one origin endpoint and a matching origin branch upstream')
+ValueError: publication requires one origin endpoint and a matching origin branch upstream
+
+======================================================================
+ERROR: test_checked_in_draft_has_current_pins (test_vacuum_execution_contract.ExecutionContractTests.test_checked_in_draft_has_current_pins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nick/codex/quod/scripts/test_vacuum_execution_contract.py", line 12, in test_checked_in_draft_has_current_pins
+    self.assertTrue(contract.validate(json.loads(contract.OUTPUT.read_text())))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_execution_contract.py", line 60, in validate
+    raise ValueError('execution dependency environment drift')
+ValueError: execution dependency environment drift
+
+======================================================================
+ERROR: test_inventory_precision_results_and_authority_mutations_rejected (test_vacuum_target_envelope.TargetEnvelopeTests.test_inventory_precision_results_and_authority_mutations_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nick/codex/quod/scripts/test_vacuum_target_envelope.py", line 29, in test_inventory_precision_results_and_authority_mutations_rejected
+    value=target.draft(); mutate(value)
+          ^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_target_envelope.py", line 31, in draft
+    specification,digest=bound_contract()
+                         ^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_target_envelope.py", line 26, in bound_contract
+    contract.validate(value)
+  File "/home/nick/codex/quod/scripts/vacuum_execution_contract.py", line 60, in validate
+    raise ValueError('execution dependency environment drift')
+ValueError: execution dependency environment drift
+
+======================================================================
+ERROR: test_saved_envelope_and_full_request_counts (test_vacuum_target_envelope.TargetEnvelopeTests.test_saved_envelope_and_full_request_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nick/codex/quod/scripts/test_vacuum_target_envelope.py", line 13, in test_saved_envelope_and_full_request_counts
+    self.assertTrue(target.validate(value))
+                    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_target_envelope.py", line 45, in validate
+    specification,digest=bound_contract()
+                         ^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_target_envelope.py", line 26, in bound_contract
+    contract.validate(value)
+  File "/home/nick/codex/quod/scripts/vacuum_execution_contract.py", line 60, in validate
+    raise ValueError('execution dependency environment drift')
+ValueError: execution dependency environment drift
+
+======================================================================
+ERROR: test_valid_draft_never_authorizes_execution (test_vacuum_target_envelope.TargetEnvelopeTests.test_valid_draft_never_authorizes_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/nick/codex/quod/scripts/test_vacuum_target_envelope.py", line 35, in test_valid_draft_never_authorizes_execution
+    target.require_execution_authority(target.draft())
+                                       ^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_target_envelope.py", line 31, in draft
+    specification,digest=bound_contract()
+                         ^^^^^^^^^^^^^^^^
+  File "/home/nick/codex/quod/scripts/vacuum_target_envelope.py", line 26, in bound_contract
+    contract.validate(value)
+  File "/home/nick/codex/quod/scripts/vacuum_execution_contract.py", line 60, in validate
+    raise ValueError('execution dependency environment drift')
+ValueError: execution dependency environment drift
+
+----------------------------------------------------------------------
+Ran 231 tests in 191.728s
+
+FAILED (errors=12, skipped=1)
+Live snapshot bindings and completed/incomplete/unattempted accounting checked; no complete-run verdict.
