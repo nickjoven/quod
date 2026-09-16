@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "scope": "calibration",
+  "cells": 2,
+  "outcomes": {
+    "unresolved": 2
+  },
+  "registration_sha256": "f6f14b4b0ef7c83ef11d1397ed325858f1f699ea9c11af723004d7b2b6ad12e5",
+  "replay_scope": "stored arithmetic and evidence integrity; not execution authentication",
+  "integrity": {
+    "events": 46,
+    "records": 45,
+    "journal_head": "ed8a985b2c3304442c3473fe9d817af2b7cd7e821d7dd0c26b421127445b7fc3"
+  },
+  "restored_propagations": 1,
+  "attempts": 2,
+  "artifact_sha256": {
+    "restart-registration.json": "fbe93103c85d81820626d0758b6444ae4ce4989eeb7ff3ad01122103a931ce1b",
+    "restart-validation.txt": "0448c3798724ff78c3f5bcaf7b1507373c8977d6f1c42de4a2252ac405101780",
+    "restart-historical-regression.txt": "6853befaa0ee16e9cc455e77fc48c51bf441fa9b7bc5883a46aa64c99f6e6b13",
+    "restart-service-probe.txt": "84b219a6f296bf99de319cce34c2b8e549023a7bcd76ff99e5e9281ecf2df982",
+    "restart-calibration/run.sqlite3": "17da361ce11c9470913f7459bdb8ba41b326d3b1e59eb5de3fdbd1edcbbf712b",
+    "restart-calibration/spec.json": "d4e2836913842747afcefb130d0357406e92fae4ef6109d6fe51dc0f117d6d94"
+  }
+}

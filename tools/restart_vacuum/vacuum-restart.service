@@ -1,0 +1,22 @@
+[Unit]
+Description=Restartable vacuum spectrum replacement run
+ConditionPathExists=/home/nick/codex/vacuum-state/launch-authorized
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=/home/nick/codex/quod
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1
+EnvironmentFile=/home/nick/codex/vacuum-state/service.env
+ExecStart=/home/nick/codex/vacuum-venv/bin/python /home/nick/codex/quod/tools/restart_vacuum/runner.py run --spec /home/nick/codex/quod/research/vacuum-spectrum/restart-registration.json --directory /home/nick/codex/vacuum-state/replacement --registration-commit ${VACUUM_REGISTRATION_COMMIT}
+Restart=on-failure
+RestartPreventExitStatus=78
+RestartSec=15
+TimeoutStopSec=120
+KillSignal=SIGTERM
+UMask=0077
+Nice=10
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,28 @@
+test_corrupt_or_missing_state_rejected_and_single_writer (test_bdf.BDFTests.test_corrupt_or_missing_state_rejected_and_single_writer) ... ok
+test_disk_failure_escapes_numerical_catch_and_terminal_failure_not_retried (test_bdf.BDFTests.test_disk_failure_escapes_numerical_catch_and_terminal_failure_not_retried) ... ok
+test_finished_checkpoint_before_raw_and_input_drift (test_bdf.BDFTests.test_finished_checkpoint_before_raw_and_input_drift) ... ok
+test_graceful_stop_commits_then_resumes (test_bdf.BDFTests.test_graceful_stop_commits_then_resumes) ... ok
+test_repeated_restoration_is_bitwise_equal_including_counters (test_bdf.BDFTests.test_repeated_restoration_is_bitwise_equal_including_counters) ... ok
+test_sigkill_mid_integration_and_cold_process_resume (test_bdf.BDFTests.test_sigkill_mid_integration_and_cold_process_resume) ... ok
+test_uninterrupted_matches_existing_solver_and_dense_spectrum (test_bdf.BDFTests.test_uninterrupted_matches_existing_solver_and_dense_spectrum) ... Checking SU2:0.0:False
+Checking SU2:0.0:True
+Checking SU2:0.5:False
+Checking SU2:0.5:True
+Checking U1:0.0:False
+Checking U1:0.0:True
+Checking U1:0.5:False
+Checking U1:0.5:True
+ok
+test_cold_process_recovery_and_solver_free_completed_replay (test_runner.RunnerTests.test_cold_process_recovery_and_solver_free_completed_replay) ... {"cell": 1, "id": "SU2-restart-calibration", "outcome": "unresolved"}
+{"cell": 2, "id": "U1-restart-calibration", "outcome": "unresolved"}
+ok
+test_registration_drift_and_commit_gate (test_runner.RunnerTests.test_registration_drift_and_commit_gate) ... ok
+test_stop_is_operational_and_failed_preflight_prevents_work (test_runner.RunnerTests.test_stop_is_operational_and_failed_preflight_prevents_work) ... ok
+test_terminal_numerical_failures_replay_without_retry (test_runner.RunnerTests.test_terminal_numerical_failures_replay_without_retry) ... {"cell": 1, "id": "SU2-restart-calibration", "outcome": "failure"}
+{"cell": 2, "id": "U1-restart-calibration", "outcome": "failure"}
+ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 93.105s
+
+OK
