@@ -305,6 +305,21 @@ N2, N6, N7 now `proven` with their descriptors required (hypotheses
 [step], reduces_to_True, anchor rejections with reason); N9 added (clean
 theorem offered against another demonstrandum: rejected, lock mismatch).
 
+BATCHED 2026-09-16 (Q-13). Measured first: a warm Lean process costs its
+module's import (Mathlib 12 s, CrouzeixConjecture 7 s, Quod.P2 5 s) and the
+meta work inside it is negligible; the 2026-09-15 check run was 99 Lean
+processes (53 of them anchor checks, P1's chain recomputed for P1, N5 and
+N9) in 969 s. `scripts/leanbatch.py` now runs one process per (project,
+imports) answering many tagged requests, with Lean errors attributed by
+file line to the request whose block they fall in; the five per-declaration
+tools keep their CLI (JSON output identical on eight inputs) and expose
+`snippet()` + `parse()`; `calibrate.evaluate` is a generator and
+`run_controls` drives every control in lockstep waves, one process per
+module per wave, memoized, with anchor chains fanned out. Run: PASS 12/12,
+419 s, 10 waves, 33 Lean processes + 8 checker/mutant processes; `--check`
+clean in 422 s. Evidence CIDs changed (the evidence is now the request's
+own Lean output); statuses and descriptors did not.
+
 ## 8. Millennium program (after calibration)
 
 REGISTRY IMPORT 2026-09-06 (millennium/PIN.yml, gitignored clone at

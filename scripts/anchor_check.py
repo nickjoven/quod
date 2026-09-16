@@ -12,22 +12,15 @@ Without this gate the anchor table is a hand-typed map that nothing checks,
 and any rfl lemma under any name would launder any constant.
 
 Exit 0: admissible. Exit 1: not admissible (reason printed). Exit 3: Lean failed.
+Served through leanbatch (Q-13).
 """
-import json, os, sys, tempfile
+import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from leanenv import run_lean, extra_from_argv
+from leanbatch import one
+from leanenv import extra_from_argv
 
-STD = ["Init", "Lean", "Std", "Mathlib", "Batteries", "Aesop", "Qq",
-       "ProofWidgets", "Plausible", "ImportGraph", "LeanSearchClient"]
-
-LEAN = r'''
-import __MODULE__
-open Lean Meta
-
-def stdPrefixes : List Name := [__STD__]
-def isStd (m : Name) : Bool := stdPrefixes.any fun p => p.isPrefixOf m
-
-run_meta do
+PRELUDES = ["std"]
+BLOCK = r'''run_meta do
   let env ← getEnv
   let c : Name := `__CONST__
   let ci ← getConstInfo `__ANCHOR__
@@ -51,8 +44,24 @@ run_meta do
       let m := (env.getModuleFor? d).getD `_local
       out := out ++ s!"\nCONST {d} {m} {if isStd m then "std" else "custom"}"
     return out
-  IO.println res
+  emit "__RID__" res
 '''
+
+
+def snippet(rid, anchor, const):
+    return BLOCK.replace("__RID__", rid).replace("__ANCHOR__", anchor).replace("__CONST__", const)
+
+
+def parse(text, anchor, const):
+    """The shape verdict, or None if Lean did not finish."""
+    if "ANCHOR-" not in text:
+        return None
+    ok = "ANCHOR-OK" in text
+    reason = next(l for l in text.splitlines() if l.startswith("ANCHOR-"))
+    consts = [l.split()[1:] for l in text.splitlines() if l.startswith("CONST ")]
+    custom = [{"name": n, "module": m} for n, m, k in consts if k == "custom"]
+    return {"anchor": anchor, "constant": const, "ok": ok, "reason": reason,
+            "rhs_constants": len(consts), "rhs_custom": custom}
 
 
 def main() -> int:
@@ -62,29 +71,16 @@ def main() -> int:
     if len(args) != 4:
         print(__doc__); return 2
     proj, module, anchor, const = args
-    src = (LEAN.replace("__MODULE__", module).replace("__ANCHOR__", anchor)
-           .replace("__CONST__", const).replace("__STD__", ", ".join("`" + s for s in STD)))
-    with tempfile.NamedTemporaryFile("w", suffix=".lean", dir=proj, delete=False) as f:
-        f.write(src); path = f.name
-    try:
-        r = run_lean(proj, path, extra_from_argv(sys.argv))
-    finally:
-        os.unlink(path)
-    out = r.stdout
-    if r.returncode != 0 or "ANCHOR-" not in out:
-        sys.stdout.write(out); sys.stderr.write(r.stderr); return 3
-    ok = "ANCHOR-OK" in out
-    reason = next(l for l in out.splitlines() if l.startswith("ANCHOR-"))
-    consts = [l.split()[1:] for l in out.splitlines() if l.startswith("CONST ")]
-    custom = [{"name": n, "module": m} for n, m, k in consts if k == "custom"]
-    res = {"anchor": anchor, "constant": const, "ok": ok, "reason": reason,
-           "rhs_constants": len(consts), "rhs_custom": custom}
+    text, b = one(proj, [module], snippet("r", anchor, const), PRELUDES, extra_from_argv(sys.argv))
+    res = parse(text, anchor, const)
+    if res is None:
+        sys.stdout.write(text + "\n"); return 3
     if "--json" in sys.argv:
         print(json.dumps(res, indent=1, ensure_ascii=False))
     else:
-        print(reason + (f"  rhs constants {len(consts)} custom {len(custom)}" if ok else ""))
-        for x in custom: print(f"  custom {x['name']}  ({x['module']})")
-    return 0 if ok else 1
+        print(res["reason"] + (f"  rhs constants {res['rhs_constants']} custom {len(res['rhs_custom'])}" if res["ok"] else ""))
+        for x in res["rhs_custom"]: print(f"  custom {x['name']}  ({x['module']})")
+    return 0 if res["ok"] else 1
 
 
 if __name__ == "__main__":

@@ -46,13 +46,15 @@ def main() -> int:
     pin = yaml.safe_load(open(os.path.join(MILL, "PIN.yml")))
     os.makedirs(os.path.join(ROOT, "claims", "millennium"), exist_ok=True)
     results, ok = [], True
+    anchors = {k: (REG, v[0], v[1]) for k, v in (pin.get("anchors") or {}).items()}
+    cs = []
     for decl in pin["declarations"]:
         slug = decl.rsplit(".", 1)[1].replace("clay_prize_", "")
         module = module_of(decl)
-        anchors = {k: (REG, v[0], v[1]) for k, v in (pin.get("anchors") or {}).items()}
-        c = dict(id=f"M-{slug}", decl=decl, module=module, proj=REG, mutants=[],
-                 checker_module=module, anchors=anchors)
-        rec = C.evaluate(c, checker=CHECKER)
+        cs.append(dict(id=f"M-{slug}", decl=decl, module=module, proj=REG, mutants=[],
+                       checker_module=module, anchors=anchors, slug=slug))
+    for c, rec in zip(cs, C.run_controls(cs, checker=CHECKER)):
+        slug = c["slug"]
         got_lock = "lock" in rec
         ok &= got_lock
         results.append(rec)
@@ -72,7 +74,8 @@ def main() -> int:
     rc = 0 if ok else 1
     if C.CHECK:
         rc = max(rc, C.check_report("registry_import"))
-    C.record_run("registry_import", outcome + (" clean" if C.CHECK and not C.DIFFS else f" {len(C.DIFFS)} diffs" if C.CHECK else ""), t0)
+    C.record_run("registry_import", outcome + (" clean" if C.CHECK and not C.DIFFS else f" {len(C.DIFFS)} diffs" if C.CHECK else ""), t0,
+                 f"{C.STATS['waves']} waves, {C.STATS['lean']} lean processes, {C.STATS['proc']} checker/mutant processes")
     return rc
 
 

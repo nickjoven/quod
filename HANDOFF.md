@@ -34,8 +34,8 @@ tools with `--no-ket` and the claim files carry `null` evidence CIDs.
     export PATH="$HOME/.elan/bin:$PATH"     # a non-login shell has no lake; the runner refuses to start without it
     make gates                              # law, append-only, message, claims gates; seconds; run before every commit
     make smoke                              # two controls, recompute-and-diff, writes nothing, ~2 min (Q-23: always first)
-    make check                              # full set recomputed and diffed against the recorded files, ~15 min
-    python3 scripts/calibrate.py            # full set, WRITES claims/*.yml + calib/RESULTS.json, PASS 12/12 expected
+    make check                              # full set recomputed and diffed against the recorded files, ~7 min
+    python3 scripts/calibrate.py            # full set, WRITES claims/*.yml + calib/RESULTS.json, PASS 12/12 expected (~7 min)
     make check-registry                     # Millennium import recomputed and diffed, ~4 min
     python3 scripts/registry_import.py      # seven registry demonstranda, WRITES claims/millennium + millennium/RESULTS.json
 
@@ -59,19 +59,21 @@ Per-declaration tools, all `<project_dir> <Module> <Decl>`-shaped:
 - Do not edit the runner while a run is in flight (Q-23).
 - Never cross-pin. The Crouzeix and Millennium subprojects have separate
   toolchains, Mathlib revisions, and lean4checker builds.
+- Lean is asked in waves (Q-13): `calibrate.evaluate` is a generator that
+  yields requests; `run_controls` answers each wave with one process per
+  (project, imports) via `scripts/leanbatch.py`, memoized by request key.
+  A new per-declaration check is a `snippet()` + `parse()` pair in its own
+  script, served through leanbatch; do not spawn `lake env lean` yourself.
 - Statuses live in generated files; nothing pins them yet (Q-10 is the
   highest-value open item). Until it is closed, trust a status only after
   a rerun.
 
 ## Next work, in order
 
-1. Q-13: one Lean process per module for all checks; the run is 13-15 min
-   for 12 controls and will not scale. (Q-10 landed 2026-09-15: see
-   LAWCHANGES.md, RUNS.md, scripts/check_*.py, `calibrate.py --check`.)
-2. Anchor descriptors for the six un-anchored Clay wrappers where the
+1. Anchor descriptors for the six un-anchored Clay wrappers where the
    registry offers Iff theorems among its own formulations (they end in
    registry definitions, not Mathlib names; that is the recorded state).
-3. Q-5: generate the gloss from the lock; sieve dimension for fidelity.
+2. Q-5: generate the gloss from the lock; sieve dimension for fidelity.
 
 ## Owner decisions on record
 
