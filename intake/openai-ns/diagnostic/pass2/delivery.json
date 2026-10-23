@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-10-23T19:57:01.409610+00:00",
+  "input_commit": "43c29efe9c2d3de1ef0654c6fa93fa03e7fecd1e",
+  "package": {
+    "path": "/home/nick/codex/ns-audit-cache/pass2-evidence.tar.gz",
+    "sha256": "2ad3d431b2450cff444091674ef45f2d05a42531421c9d60a2315993d5d87b4e",
+    "cid": "abbf5a0766f48195bf0688bd6676a62f047d45c6d12396d9d6a50b67773fe525",
+    "files": 89,
+    "original_artifact_cids_restored": 9
+  },
+  "restoration": {
+    "destination": "/tmp/ns-final-delivery-zwg9waei/reader",
+    "store": "/tmp/ns-final-delivery-zwg9waei/store",
+    "bootstrap_script_extracted_from_archive": true,
+    "checks_executed_from_restored_tree": true,
+    "network": "Execution used the restricted-network sandbox; scripts make no network requests.",
+    "source_store": "Restore/check command arguments use only the supplied archive and fresh store; the original store was not physically hidden.",
+    "all_materialized_file_hashes_match": true
+  },
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "/tmp/ns-final-delivery-zwg9waei/restore.py",
+        "restore",
+        "--bundle",
+        "/home/nick/codex/ns-audit-cache/pass2-evidence.tar.gz",
+        "--destination",
+        "/tmp/ns-final-delivery-zwg9waei/reader",
+        "--store",
+        "/tmp/ns-final-delivery-zwg9waei/store"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "{\n  \"restored_files\": 89,\n  \"destination\": \"/tmp/ns-final-delivery-zwg9waei/reader\",\n  \"store\": \"/tmp/ns-final-delivery-zwg9waei/store\",\n  \"network_required\": false,\n  \"source_store_required\": false,\n  \"kernel_replay_performed\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/tmp/ns-final-delivery-zwg9waei/reader/intake/openai-ns/diagnostic/pass2/verify_pass.py"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "{\n  \"schema_version\": 1,\n  \"plan_sha256\": \"f44be468d96e174d09f575577cb739144d0ca773aaadbf99d110002e08641062\",\n  \"snapshot_files_compared\": 2660,\n  \"claim_records\": 3,\n  \"comparison_records\": 2,\n  \"mechanical_checks\": \"passed\",\n  \"does_not_verify\": [\n    \"truth of editorial judgments\",\n    \"faithfulness of mathematical readings\",\n    \"original announcement HTML\",\n    \"final theorem correctness\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/tmp/ns-final-delivery-zwg9waei/reader/intake/openai-ns/diagnostic/inspect_sources.py",
+        "--repo",
+        "/tmp/ns-final-delivery-zwg9waei/reader/intake/openai-ns/repo",
+        "--output",
+        "/tmp/ns-final-delivery-zwg9waei/inspection.json"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "Source anchors and available historical hashes checked; no kernel replay performed.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cmp",
+        "/tmp/ns-final-delivery-zwg9waei/reader/intake/openai-ns/diagnostic/source-inspection.json",
+        "/tmp/ns-final-delivery-zwg9waei/inspection.json"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/tmp/ns-final-delivery-zwg9waei/reader/intake/openai-ns/diagnostic/pass2",
+        "-p",
+        "test_pass.py",
+        "-v"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_deleted_comparisons_cannot_pass_vacuously (test_pass.RecordBoundaries.test_deleted_comparisons_cannot_pass_vacuously) ... ok\ntest_duplicate_comparison_cannot_replace_other_case (test_pass.RecordBoundaries.test_duplicate_comparison_cannot_replace_other_case) ... ok\ntest_missing_comparison_quantifiers_is_rejected (test_pass.RecordBoundaries.test_missing_comparison_quantifiers_is_rejected) ... ok\ntest_reader_inference_cannot_be_marked_publisher_assertion (test_pass.RecordBoundaries.test_reader_inference_cannot_be_marked_publisher_assertion) ... ok\ntest_unattributed_claim_cannot_enter_assessment (test_pass.RecordBoundaries.test_unattributed_claim_cannot_enter_assessment) ... ok\ntest_corrupt_blob_rejected_before_materialization (test_pass.TransferIntegrity.test_corrupt_blob_rejected_before_materialization) ... ok\ntest_missing_blob_rejected_before_materialization (test_pass.TransferIntegrity.test_missing_blob_rejected_before_materialization) ... ok\ntest_restore_script_can_bootstrap_outside_checkout (test_pass.TransferIntegrity.test_restore_script_can_bootstrap_outside_checkout) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.099s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "catbus",
+        "--ket-home",
+        "/tmp/ns-final-delivery-zwg9waei/store",
+        "validate",
+        "da42cab7ce13657d85db19e4654bc80a2e556240e5d39f5cff23d0c24459b0c5"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "valid: da42cab7ce13657d85db19e4654bc80a2e556240e5d39f5cff23d0c24459b0c5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ket",
+        "--home",
+        "/tmp/ns-final-delivery-zwg9waei/store",
+        "verify",
+        "17f9a0f6c9222e71ca1a5cd3920b1d768875d81dbe1656aa0ed5bfb1affbbb93"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "OK: 17f9a0f6c9222e71ca1a5cd3920b1d768875d81dbe1656aa0ed5bfb1affbbb93\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ket",
+        "--home",
+        "/tmp/ns-final-delivery-zwg9waei/store",
+        "verify",
+        "1fdd91390271f1863c3636e58da1448cc5170bd0d5f7d42bbeb0fe161950b439"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "OK: 1fdd91390271f1863c3636e58da1448cc5170bd0d5f7d42bbeb0fe161950b439\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ket",
+        "--home",
+        "/tmp/ns-final-delivery-zwg9waei/store",
+        "verify",
+        "2b97f3de707df5b44d7b6b215954decbbc65ff8f3ead1a6c0bbf6610c4ef8c21"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "OK: 2b97f3de707df5b44d7b6b215954decbbc65ff8f3ead1a6c0bbf6610c4ef8c21\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ket",
+        "--home",
+        "/tmp/ns-final-delivery-zwg9waei/store",
+        "verify",
+        "4f3a9e4cbe2056f801cc9d6df8b9f74052adbe99cab016291789f090c44a3f9e"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "OK: 4f3a9e4cbe2056f801cc9d6df8b9f74052adbe99cab016291789f090c44a3f9e\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ket",
+        "--home",
+        "/tmp/ns-final-delivery-zwg9waei/store",
+        "verify",
+        "503dc05d6341e5ed04d811221a3ec91a8ab96f58843bd4d36c8264de7254bbf5"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "OK: 503dc05d6341e5ed04d811221a3ec91a8ab96f58843bd4d36c8264de7254bbf5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ket",
+        "--home",
+        "/tmp/ns-final-delivery-zwg9waei/store",
+        "verify",
+        "916d9a6854c6c3831b0901c674d35cad4f1fadf4043d58cc48fd4a2b0367de9e"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "OK: 916d9a6854c6c3831b0901c674d35cad4f1fadf4043d58cc48fd4a2b0367de9e\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ket",
+        "--home",
+        "/tmp/ns-final-delivery-zwg9waei/store",
+        "verify",
+        "a6105cb1e19b668ec4058f7e7b363b0bed3b92e8b7e812020df1327faa5b6805"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "OK: a6105cb1e19b668ec4058f7e7b363b0bed3b92e8b7e812020df1327faa5b6805\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ket",
+        "--home",
+        "/tmp/ns-final-delivery-zwg9waei/store",
+        "verify",
+        "b71a1d3a046cfe7f438efca0c57aee4fc74a793ff1a6e22f3419877d8e34424e"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "OK: b71a1d3a046cfe7f438efca0c57aee4fc74a793ff1a6e22f3419877d8e34424e\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ket",
+        "--home",
+        "/tmp/ns-final-delivery-zwg9waei/store",
+        "verify",
+        "c34df7d76708c30a73e351ec1fa4e09da158dfbc90f350d405d3efd5674ed286"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "OK: c34df7d76708c30a73e351ec1fa4e09da158dfbc90f350d405d3efd5674ed286\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/tmp/ns-final-delivery-zwg9waei/reader/intake/openai-ns/diagnostic/pass2/verify_pass.py"
+      ],
+      "expected_exit_code": 1,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/ns-final-delivery-zwg9waei/reader/intake/openai-ns/diagnostic/pass2/verify_pass.py\", line 125, in <module>\n    print(json.dumps(verify(args.root), indent=2))\n                     ^^^^^^^^^^^^^^^^^\n  File \"/tmp/ns-final-delivery-zwg9waei/reader/intake/openai-ns/diagnostic/pass2/verify_pass.py\", line 89, in verify\n    raise ValueError('Snapshot differs from archived pin: ' + str(rel))\nValueError: Snapshot differs from archived pin: NavierStokes/R3/PressureFlux.lean\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "/tmp/ns-final-delivery-zwg9waei/reader/intake/openai-ns/diagnostic/pass2/verify_pass.py"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "{\n  \"schema_version\": 1,\n  \"plan_sha256\": \"f44be468d96e174d09f575577cb739144d0ca773aaadbf99d110002e08641062\",\n  \"snapshot_files_compared\": 2660,\n  \"claim_records\": 3,\n  \"comparison_records\": 2,\n  \"mechanical_checks\": \"passed\",\n  \"does_not_verify\": [\n    \"truth of editorial judgments\",\n    \"faithfulness of mathematical readings\",\n    \"original announcement HTML\",\n    \"final theorem correctness\"\n  ]\n}\n",
+      "stderr": ""
+    }
+  ],
+  "kernel_replay_performed": false,
+  "receipt_excluded_from_own_archive": true,
+  "scope": "Successful delivery of enumerated public evidence and mechanical checks, not editorial or theorem truth."
+}
