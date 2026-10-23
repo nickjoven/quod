@@ -58,3 +58,9 @@ They explicitly left final delivery conditional on testing the exact final
 archive, rather than substituting preliminary results. They performed no
 Lean/kernel replay or theorem-correctness assessment. Final delivery receipts
 remain external to the archive they identify, avoiding self-reference.
+
+The analyst subsequently repaired a shallow-path bootstrap failure in the
+standalone restore script and added a subprocess regression. The reviewer
+re-inspected that isolated change, reran all eight tests successfully, and
+reported no new blocker. Full bootstrap restoration still requires the final
+archive delivery test below, not only that startup regression.
