@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-23T05:32:35.053857+00:00",
+  "kind": "source_diagnostic_with_historical_evidence_review",
+  "quod_baseline_commit": "40d5e5eb1010a0c2b1b7690efc6ebeadca3fc243",
+  "artifacts": {
+    "intake/openai-ns/diagnostic/README.md": {
+      "sha256": "e9b88b6eae311395c79ed548436243c4231c0d4ac7bc7dd81b33c5a880515c0b",
+      "cid": "916d9a6854c6c3831b0901c674d35cad4f1fadf4043d58cc48fd4a2b0367de9e"
+    },
+    "intake/openai-ns/diagnostic/inspect_sources.py": {
+      "sha256": "128fba778f42a931e506ed4329119a49822b8771f34b989f788add7950010233",
+      "cid": "17f9a0f6c9222e71ca1a5cd3920b1d768875d81dbe1656aa0ed5bfb1affbbb93"
+    },
+    "intake/openai-ns/diagnostic/source-inspection.json": {
+      "sha256": "07d2b3d99780434b0200235a4be0ae877a5036fac255f7ca4cf2751d5e52eecf",
+      "cid": "1fdd91390271f1863c3636e58da1448cc5170bd0d5f7d42bbeb0fe161950b439"
+    },
+    "intake/openai-ns/diagnostic/sources.json": {
+      "sha256": "2e0e21e2877dd99c8c1bd7fd50d9292265fe8580e97230644ef667633d56f909",
+      "cid": "a6105cb1e19b668ec4058f7e7b363b0bed3b92e8b7e812020df1327faa5b6805"
+    }
+  },
+  "public_source_blobs": {
+    "critique-v1.html": {
+      "sha256": "c2a02807b5ab7abb2e8a1c3af9c543c9690d43da919e488a689c0d4fb2da9f9e",
+      "cid": "c34df7d76708c30a73e351ec1fa4e09da158dfbc90f350d405d3efd5674ed286"
+    },
+    "navier-stokes.pdf": {
+      "sha256": "0e779481c4da40bd28d1e642e1d8ca57447d129610df28dfa5a11e9af8ae228f",
+      "cid": "b71a1d3a046cfe7f438efca0c57aee4fc74a793ff1a6e22f3419877d8e34424e"
+    },
+    "clay.pdf": {
+      "sha256": "c1b5f27b1a64705cfaf1afceea513db5deedca8a18ca56ab32e7f86445a06d0c",
+      "cid": "2b97f3de707df5b44d7b6b215954decbbc65ff8f3ead1a6c0bbf6610c4ef8c21"
+    },
+    "upstream-head.json": {
+      "sha256": "042a037483c54819502febecd440278f2fe7172ae0b3e6749efb958a80337863",
+      "cid": "503dc05d6341e5ed04d811221a3ec91a8ab96f58843bd4d36c8264de7254bbf5"
+    },
+    "upstream-source-archive": {
+      "sha256": "9832374e0926a8a9dfb19699e50bf8ddb957fb9e961e7cc85b8fb689eda2b1b7",
+      "cid": "4f3a9e4cbe2056f801cc9d6df8b9f74052adbe99cab016291789f090c44a3f9e"
+    }
+  },
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "intake/openai-ns/diagnostic/inspect_sources.py",
+        "--repo",
+        "intake/openai-ns/repo",
+        "--output",
+        "/tmp/ns-source-inspection.json"
+      ],
+      "exit_code": 0,
+      "stdout": "Source anchors and available historical hashes checked; no kernel replay performed.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cmp",
+        "intake/openai-ns/diagnostic/source-inspection.json",
+        "/tmp/ns-source-inspection.json"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/verify_records.py"
+      ],
+      "exit_code": 0,
+      "stdout": "checked: {'claims': 21, 'manifests': 20, 'exit_records': 11, 'intakes': 1, 'calib': 1}\nrecords: OK\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "kernel_replay_performed": false,
+  "sensitive_material_stored": false,
+  "record_hash_rule": "This record is not self-hashed; the Catbus packet stores its complete bytes.",
+  "store": "/home/nick/codex/quod-ns-audit/.ket",
+  "transfer_rule": "CIDs are references; moving stores requires a bundle carrying the underlying blobs."
+}
