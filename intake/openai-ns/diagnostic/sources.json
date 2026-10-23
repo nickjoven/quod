@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-10-23T05:31:29.065095+00:00",
+  "quod_baseline": "40d5e5e",
+  "upstream_commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+  "upstream_main_at_retrieval": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+  "documents": {
+    "announcement.html": {
+      "url": "https://openai.com/index/navier-stokes-solution/",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "critique-v1.html": {
+      "url": "https://arxiv.org/html/2610.08144v1",
+      "resolved_url": "https://arxiv.org/html/2610.08144v1",
+      "last_modified": "Wed, 07 Oct 2026 01:00:09 GMT",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 633410,
+      "sha256": "c2a02807b5ab7abb2e8a1c3af9c543c9690d43da919e488a689c0d4fb2da9f9e",
+      "path": "/home/nick/codex/ns-audit-cache/critique-v1.html"
+    },
+    "navier-stokes.pdf": {
+      "url": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf",
+      "resolved_url": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf",
+      "last_modified": "Tue, 08 Sep 2026 19:09:35 GMT",
+      "content_type": "application/pdf",
+      "bytes": 2959204,
+      "sha256": "0e779481c4da40bd28d1e642e1d8ca57447d129610df28dfa5a11e9af8ae228f",
+      "path": "/home/nick/codex/ns-audit-cache/navier-stokes.pdf"
+    },
+    "clay.pdf": {
+      "url": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+      "resolved_url": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+      "last_modified": "Thu, 18 May 2023 09:38:39 GMT",
+      "content_type": "application/pdf",
+      "bytes": 203736,
+      "sha256": "c1b5f27b1a64705cfaf1afceea513db5deedca8a18ca56ab32e7f86445a06d0c",
+      "path": "/home/nick/codex/ns-audit-cache/clay.pdf"
+    },
+    "upstream-head.json": {
+      "url": "https://api.github.com/repos/openai/NavierStokesAndEuler/commits/main",
+      "resolved_url": "https://api.github.com/repos/openai/NavierStokesAndEuler/commits/main",
+      "last_modified": "Thu, 10 Sep 2026 13:40:53 GMT",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 1175130,
+      "sha256": "042a037483c54819502febecd440278f2fe7172ae0b3e6749efb958a80337863",
+      "path": "/home/nick/codex/ns-audit-cache/upstream-head.json"
+    }
+  },
+  "source_archive": {
+    "url": "https://codeload.github.com/openai/NavierStokesAndEuler/tar.gz/f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+    "local_path": "/tmp/ns-f9e8bc5.tar.gz",
+    "sha256": "9832374e0926a8a9dfb19699e50bf8ddb957fb9e961e7cc85b8fb689eda2b1b7"
+  },
+  "announcement_access": "Direct download returned HTTP 403; text examined via web browser tool, without an archived byte hash.",
+  "storage_gap": "seal executable and SEAL_SECRET unavailable; public source material and references only; no sensitive handoff or encrypted mutation log written."
+}

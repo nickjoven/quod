@@ -1,5 +1,9 @@
 # Intake: OpenAI's Navier–Stokes blow-up formalization
 
+For the 2026-10-23 comparison with the announcement, manuscript and October
+critique, see the [diagnostic report](diagnostic/README.md). That source inspection
+does not replace the historical computations below or claim a fresh kernel replay.
+
 [N. Joven](https://github.com/nickjoven) — 2026 — [ORCID 0009-0008-0679-0812](https://orcid.org/0009-0008-0679-0812) — CC0 1.0
 
 The first external claim run through quod's gates: the two Clay breakdown
