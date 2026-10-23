@@ -14,7 +14,9 @@ import subprocess
 import tarfile
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[4]
+PARENTS = Path(__file__).resolve().parents
+# A reader may bootstrap this script into a shallow temporary directory.
+ROOT = PARENTS[4] if len(PARENTS) > 4 else Path.cwd()
 PREFIX = 'intake/openai-ns/diagnostic/pass2/'
 OLD_PACKET = 'da42cab7ce13657d85db19e4654bc80a2e556240e5d39f5cff23d0c24459b0c5'
 

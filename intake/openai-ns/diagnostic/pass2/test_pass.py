@@ -3,6 +3,7 @@ import copy
 import io
 import json
 from pathlib import Path
+import subprocess
 import tarfile
 import tempfile
 import unittest
@@ -50,6 +51,14 @@ class RecordBoundaries(unittest.TestCase):
 
 
 class TransferIntegrity(unittest.TestCase):
+    def test_restore_script_can_bootstrap_outside_checkout(self):
+        with tempfile.TemporaryDirectory(prefix='ns-bootstrap-') as tmp:
+            script = Path(tmp) / 'restore.py'
+            script.write_bytes((HERE / 'package_pass.py').read_bytes())
+            result = subprocess.run(['python3', str(script), 'restore', '--help'],
+                                    cwd=tmp, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
     def exercise(self, include_blob):
         with tempfile.TemporaryDirectory(prefix='ns-transfer-test-') as tmp:
             root = Path(tmp)
