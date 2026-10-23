@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source_id": "announcement",
+  "capture_kind": "analyst transcription of rendered web-tool text, not original HTML",
+  "observed_utc": "2026-10-23T19:48:27.214277+00:00",
+  "url": "https://openai.com/index/navier-stokes-solution/",
+  "locator": "Opening paragraph, final sentence",
+  "excerpt_sha256": "b89f2246cbb840230e571d185ce57dc4f3502d855bcff438bd56b9091c40c947",
+  "original_HTML_sha256": null,
+  "limitation": "Hash identifies transcription bytes only. Primary page must be consulted to independently authenticate attribution; source reviewer did so."
+}
