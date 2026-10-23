@@ -1,5 +1,10 @@
 # Intake: OpenAI's Navier–Stokes blow-up formalization
 
+The [second-pass reporting assessment](diagnostic/pass2/REPORT.md) follows a
+[claim-to-evidence protocol](diagnostic/pass2/PROTOCOL.md), with exact attribution,
+bounded comparisons, independent review and an explicit evidence-transfer test.
+It assesses reporting coverage rather than final-theorem correctness.
+
 For the 2026-10-23 comparison with the announcement, manuscript and October
 critique, see the [diagnostic report](diagnostic/README.md). That source inspection
 does not replace the historical computations below or claim a fresh kernel replay.

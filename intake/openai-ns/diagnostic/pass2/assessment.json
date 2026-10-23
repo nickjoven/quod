@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "kind": "manual_editorial_assessment_not_mathematical_claim_status",
+  "plan_sha256": "f44be468d96e174d09f575577cb739144d0ca773aaadbf99d110002e08641062",
+  "source_review_sha256": "023e689e6490e49a95ac9e3b1681d2d077d7161a2ee76b894e1f0f47e0896279",
+  "source_review_cid": "7f2fb140e9015f74996b7018819c30e6bb55c5ccc8f50611455475acd8d8ea4e",
+  "assessments": [
+    {
+      "claim_id": "C1",
+      "outcome": "supported_in_scope",
+      "finding": "The linked manuscript and Lean source substantiate literal artifact sharing.",
+      "reader_inference_finding": "Certification of every manuscript step is not explicitly promised by this sentence and is not established by the selected declarations.",
+      "interpretation_attributed_to_publisher": false,
+      "coverage": "Artifact availability plus two selected NS passages.",
+      "evidence": [
+        "announcement-excerpt.txt",
+        "announcement-capture.json",
+        "../sources.json",
+        "../../repo/README.md"
+      ],
+      "limitations": [
+        "The announcement excerpt is a rendered-text transcription, not an archived original page.",
+        "No assessment of theorem correctness or every paper passage."
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "outcome": "ambiguous",
+      "finding": "The breadth of results presented in is ambiguous; the later README bullets describe headline results. Selected intermediate statements differ from their closest cited declarations.",
+      "reader_inference_finding": "Neither a universal promise of identical arguments nor the failure of headline coverage follows from these selected differences.",
+      "interpretation_attributed_to_publisher": false,
+      "coverage": "Pinned README and two named intermediate NS passages; no Euler assessment.",
+      "evidence": [
+        "../../repo/README.md",
+        "SOURCE-REVIEW.md",
+        "../source-inspection.json"
+      ],
+      "limitations": [
+        "The cited declarations do not themselves certify the selected formulas exactly as printed.",
+        "No exclusion of an alternative matching theorem elsewhere."
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "outcome": "supported_in_scope",
+      "finding": "The introduction and inspected NS examples present a correspondence critique and explicitly decline a prose-correctness verdict.",
+      "reader_inference_finding": "Reporting this critique as a theorem refutation would add an inference absent from the inspected material.",
+      "interpretation_attributed_to_publisher": false,
+      "coverage": "Critique introduction and sections 3.1–3.2.",
+      "evidence": [
+        "SOURCE-REVIEW.md",
+        "../sources.json"
+      ],
+      "limitations": [
+        "No independent assessment of the general undecidability theorem or all correspondence claims."
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "M1",
+      "claims": [
+        "C1",
+        "C2"
+      ],
+      "paper_locator": "Lemma 8.6, eq (8.19), printed p95; proof p96",
+      "lean_locator": "NavierStokes/SmoothFamilyTorusInverse.lean:1059-1080; inverse_finiteJets:865-875; mixedJet_inverse_bound:1082-1137",
+      "input": "Paper: smooth zero-mean torus source, controlled through order m+4. Cited pointwise Lean estimate: source value and pure coordinate derivatives of order r+5 bounded by a common C.",
+      "output": "Paper: whole torus C^m inverse bound. Lean: value of one derivative word of length r at an arbitrary parameter and point.",
+      "hypotheses": "Lean estimate assumes smoothness and periodicity but not zero mean. Identifying its inverse as a solution requires separate zero-mean and inverse-identity facts; the bound alone is not the complete lemma.",
+      "norm_conventions": "One derivative-word bound is not a bundled C^m supremum bound. Combining lengths through m requires matching conventions and a finite maximum of constants. Full-jet variants also include slow variables.",
+      "quantifiers": "Paper: each integer m>=0, smooth zero-mean F. Lean: arbitrary word w, parameter p, evaluation point Y and bound C satisfying hypotheses.",
+      "constant_uniformity": "The pointwise Lean multiplier constant depends on the word length and fixed Fourier infrastructure, not the source or evaluation points. The full-jet variant chooses its constant before source, set and input bound.",
+      "downstream_use": "mixedJet_inverse_bound applies the pointwise estimate to parameter derivatives. In the separately inspected GaugeAliasDecay branch, inverse loss five is carried into a six-order iteration budget. Locators: SmoothFamilyTorusInverse.lean:1082-1137; GaugeAliasDecay.lean:28-70.",
+      "coverage_limit": "Directly confirmed five-versus-four source requirement in selected declarations. No sharper-estimate falsity, absence elsewhere, exhaustive dependency coverage or final-theorem verdict inferred."
+    },
+    {
+      "id": "M2",
+      "claims": [
+        "C1",
+        "C2"
+      ],
+      "paper_locator": "Lemma 10.5, eq (10.19), printed p123; preceding setup pp121-122",
+      "lean_locator": "NavierStokes/R3/PressureFlux.lean:576-604; WholeSpaceUniqueness.lean:45-71; ComparisonSetup.lean:28-51",
+      "input": "Paper uses localized velocity B_R and gradient A_R in the comparison setup. Lean additionally makes uniform L2, L3 and tensor L1 bounds explicit.",
+      "output": "Paper envelope R^-1[(B+1)B^(1/2)+R^(-3/4)B^(3/4)]. Lean envelope (B^(1/2)+1)(A/R+R^-2)+R^(-7/4)B^(3/4), up to constants.",
+      "hypotheses": "Lean pressure recovery requires smooth fields, divergence conditions, equal equation residuals and uniform finite energies; caller supplies extra Lp bounds from energy and compact support. This is inspected source use, not new replay.",
+      "norm_conventions": "Lean uses eLpNorm.toReal; B_R weights velocity with cutoff power four; A_R is a square root of an eighth-power-weighted integral of squared coordinate derivatives. Full identification with manuscript spatial gradient norms remains unproved here.",
+      "quantifiers": "The manuscript pressure identities preceding the bound are almost-everywhere-in-time; the cited Lean bound holds for every interior time and all R>=1.",
+      "constant_uniformity": "Lean chooses CP after fixed uniform M0,U0,G0 bounds but before radius/time quantifiers. It cannot vary with R or t. Manuscript CT is uniform in R on a fixed time interval.",
+      "downstream_use": "WholeSpaceUniqueness supplies the cited pressure bound to eq_of_pressure_flux_bound, whose pressureEnvelope has the same A term; ComparisonRateBound absorbs that envelope in an energy estimate. Locators: R3/WholeSpaceUniqueness.lean:60-71; R3/WholeSpaceComparisonClosure.lean:25-53; R3/ComparisonRateBound.lean:127-150.",
+      "coverage_limit": "Selected envelopes and time quantifiers differ. No globally ordered weaker/stronger comparison or non-equivalence under all hypotheses has been proved. No conclusion about final theorem validity."
+    }
+  ],
+  "reconciliation": [
+    {
+      "id": "R1",
+      "prior_issue": "Report centers theorem not refuted",
+      "disposition": "Replaced by attributed-claim assessments and selected correspondence findings; theorem validity is a boundary only."
+    },
+    {
+      "id": "R2",
+      "prior_issue": "Unattributed universal certification claim",
+      "disposition": "Frozen exact C1/C2 wording is separate from reader interpretations. No publisher attribution of the stronger inference."
+    },
+    {
+      "id": "R3",
+      "prior_issue": "Everywhere exceeds inspected branch",
+      "disposition": "M1 bounds downstream observation to mixedJet and the inspected GaugeAliasDecay branch."
+    },
+    {
+      "id": "R4",
+      "prior_issue": "Hypotheses/norms/quantifiers omitted",
+      "disposition": "M1/M2 carry each frozen dimension and identify unproved translations."
+    },
+    {
+      "id": "R5",
+      "prior_issue": "Source retrieval and restoration implicit",
+      "disposition": "Explicit public blob bundle with empty-store offline restore; manual reading remains necessary."
+    }
+  ],
+  "not_claimed": [
+    "Final theorem correctness",
+    "Exhaustive manuscript correspondence",
+    "Publisher misconduct or intent",
+    "General epistemic-accuracy improvement from ledger bookkeeping",
+    "Statistical independence or randomized coverage"
+  ]
+}
