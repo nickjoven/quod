@@ -496,25 +496,17 @@
     `sorry` (axiom gate), one whose definitions module differs in a field
     (definitions digest), and a module whose olean is modified after the
     build (replay failure), each run through the real gates and recorded.
+
 - id: Q-35
   severity: high
-  status: open
-  title: no literature or prior-art check has been done on anything built here
+  status: open (intake and statement-fidelity sweep recorded in PRIOR-ART.md)
+  title: prior-art review is incomplete
   detail: >
-    Sources consulted to date: jinshanmu/CrouzeixConjecture, the lean-dojo
-    registry, Mathlib at the two pins, upstream lean4checker, one account
-    of the AIX claims. Nothing else. Prior art almost certainly exists and
-    was not read for: (a) formal registries of open problems (DeepMind's
-    formal-conjectures, the Erdős problems database, competition benches)
-    and how they state Millennium problems versus lean-dojo; (b) statement
-    canonicalization and theorem deduplication in Lean/Isabelle; (c)
-    autoformalization faithfulness checks, which is Q-5 under another name;
-    (d) proof-checking pipelines for model output (SafeVerify, Anthropic's
-    "comparator", Lean's own replay tooling) and what their axiom hygiene
-    is; (e) prior audits of Jin's Crouzeix repository or its mathematics;
-    (f) JEPA/world-model work on proof search, before any such project
-    starts. Owner's question 2026-09-06: "we have done NO lit checks..?"
-  fix: a written sweep per item with what exists, what it does better, and
-    what quod should adopt or cite; recorded as a note and as descriptors
-    on the affected demonstranda; no new mechanism designed before its
-    sweep is read.
+    The initial 2026-09-06 tracker on the NUC also called this Q-24; main
+    uses Q-24 for ill-formed mutant locks. PRIOR-ART.md covers Comparator,
+    claimcheck, Formal Conjectures, and Ground False / ProofNet-Verified.
+    The remaining topics are formal registry comparisons, canonicalization
+    and exact dedup outside the intake scope, SafeVerify, any prior audits of
+    Jin's Crouzeix repository or proof, and JEPA/world-model proof search.
+  fix: record the relevant sources, their boundaries, and what quod should
+    reuse for each remaining topic before building mechanisms in that area.
