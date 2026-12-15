@@ -496,3 +496,17 @@
     `sorry` (axiom gate), one whose definitions module differs in a field
     (definitions digest), and a module whose olean is modified after the
     build (replay failure), each run through the real gates and recorded.
+
+- id: Q-35
+  severity: high
+  status: open (intake and statement-fidelity sweep recorded in PRIOR-ART.md)
+  title: prior-art review is incomplete
+  detail: >
+    The initial 2026-09-06 tracker on the NUC also called this Q-24; main
+    uses Q-24 for ill-formed mutant locks. PRIOR-ART.md covers Comparator,
+    claimcheck, Formal Conjectures, and Ground False / ProofNet-Verified.
+    The remaining topics are formal registry comparisons, canonicalization
+    and exact dedup outside the intake scope, SafeVerify, any prior audits of
+    Jin's Crouzeix repository or proof, and JEPA/world-model proof search.
+  fix: record the relevant sources, their boundaries, and what quod should
+    reuse for each remaining topic before building mechanisms in that area.
