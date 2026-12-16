@@ -11,22 +11,32 @@ note is the later reading.
 
 Pass 1 is [`README.md`](README.md) in this directory; pass 2 is
 [`pass2/REPORT.md`](pass2/REPORT.md) with its records. Scope of this note:
-statements the two passes make about quod's own records. The comparisons of manuscript equations with Lean declarations (the inverse
-estimate and the pressure-flux estimate) were not re-examined for this note.
+statements the two passes make about quod's own records. The comparisons of
+manuscript equations with Lean declarations (the inverse estimate and the
+pressure-flux estimate) were not re-examined for this note.
 It neither confirms nor disputes them, and it changes no claim status.
 
 ## 1. Baseline
 
 Both passes were written on 2026-10-23 against quod commit `40d5e5e`
 (`quod_baseline_commit` in `audit-record.json`, `quod_baseline` in
-[`sources.json`](sources.json)). `main` has since gained the eight commits
-`233255f` through `19cf3c4`, which neither pass read (and `be3804c`, which
-does not touch this intake). The eight add the
+[`sources.json`](sources.json)), which was the head of `main` from 2026-10-11
+until 2026-11-05. On 2026-11-05, after both passes were written, the eight
+commits `233255f` through `19cf3c4` reached `main`; neither pass read them
+(`be3804c` followed and does not touch this intake). The work they record is
+older than the passes: the run below was made on 2026-10-14, nine days before
+them. So the passes do not predate the run. They predate its record on `main`.
+The eight add the
 fresh-checkout runner `reproduce.py`, the trust-boundary map
 [`TRUST.md`](../TRUST.md), the definitions digest `scripts/defs_digest.py`
 and the run record
 [`runs/r-20261014T194322Z`](../runs/r-20261014T194322Z/RUN.json). None of
 those four exists in the `40d5e5e` tree.
+
+The pass-2 evidence archive was packed from that pre-rebase tree. Of its 83
+intake files, 81 match the current tree. The two that differ are the intake
+`README.md` and `write_claims.py`, both changed on `main` after the baseline
+(checked against the manifest of the local archive).
 
 ## 2. The ported upstream Lean file is in the tree
 
@@ -81,7 +91,8 @@ all 14 fidelity forms in agreement with the September record. See
 [`TRUST.md` §5](../TRUST.md#5-historical-record-and-fresh-reproduction). That
 run is a new replay; it did not recover the September `build.log`.
 
-**The September status rests on lock equality alone.** Pass 1's opening
+**For statement identity, the September status rests on lock equality
+alone.** Pass 1's opening
 paragraph, the first row of its table and its closing paragraph say the
 September record supports the pinned C/D statements, without qualification.
 `main` qualifies that: the challenge and the offered proof use same-named
@@ -90,9 +101,11 @@ definition-level comparison
 ([`OPEN.yml`](../../../OPEN.yml) Q-32,
 [`TRUST.md` §3.1](../TRUST.md#31-statement-identity-the-lock)). The 2026-10-14
 run made that comparison and the digests are equal (15 constants for C, 16
-for D). The current reading is: the September status rests on lock equality
-alone and is preserved and labeled as such; identity of the definitions is
-established by the fresh run.
+for D). The current reading is: for statement identity, the September status
+rests on lock equality alone and is preserved and labeled as such; identity
+of the definitions is established by the fresh run. The axiom gate and the
+independent replay were part of the September status and are not qualified by
+this.
 
 **Checker and closure.** Pass 1, § "What the September record actually
 checked", describes the checker by its one-line patch and `closure.py` as
@@ -138,12 +151,19 @@ in `main`'s history.
 
 ## 5. Limits a reader should know
 
-- **The reviewer is not identified.** Pass 2 calls its reviewer "fresh" and
-  "independent" and names it only by a label, in `pass2/SOURCE-REVIEW.md` and
-  `pass2/FINAL-REVIEW.md`. Nothing in this tree records who or what the
-  reviewer was, a person or an automated agent, and this note cannot verify it. `pass2/PROTOCOL.md` stage 5
-  defines the independence claimed: the reviewer assessed the sources before
-  seeing the analyst's findings. It is not a claim of specialist peer review.
+- **The reviewer is not named; the records describe an agent session.**
+  Pass 2 calls its reviewer "fresh" and "independent" and names it only by a
+  path-style label, in `pass2/SOURCE-REVIEW.md` and `pass2/FINAL-REVIEW.md`.
+  The reviewer's own exposure statement in `SOURCE-REVIEW.md` says it read
+  "global doctrine and repository AGENTS.md" and "the announcement through
+  the web tool", and it cites a "web-tool line". The two files call themselves
+  a "parent-recorded" and a "parent-preserved" transcript. Read together,
+  these describe a tool-using agent session started by the session that
+  produced the pass, not a second person or organisation. No pinned file says
+  so in those words, and this note has no source beyond the tree. The
+  independence claimed is the exposure ordering of `pass2/PROTOCOL.md` stage
+  5, that the reviewer assessed the sources before seeing the analyst's
+  findings, and nothing more. It is not specialist peer review.
 - **The evidence archive is not published.** The archive named in
   `pass2/REPRODUCE.md` and `pass2/delivery.json` is a file on the machine that
   produced it. From the public repository a reader can read the receipts but
