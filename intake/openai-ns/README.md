@@ -9,6 +9,13 @@ For the 2026-10-23 comparison with the announcement, manuscript and October
 critique, see the [diagnostic report](diagnostic/README.md). That source inspection
 does not replace the historical computations below or claim a fresh kernel replay.
 
+The second pass revises the framing of that first report, which is kept
+unchanged as the record of the first pass. Both were written against quod
+commit `40d5e5e`. They say the ported Lean file is absent, which is incorrect,
+and they predate the fresh run recorded under § Fresh runs below. Read the
+[errata and currency note](diagnostic/ERRATA.md) with either one; § Fresh runs
+and [`TRUST.md`](TRUST.md) are the current record.
+
 [N. Joven](https://github.com/nickjoven) — 2026 — [ORCID 0009-0008-0679-0812](https://orcid.org/0009-0008-0679-0812) — CC0 1.0
 
 The first external claim run through quod's gates: the two Clay breakdown
