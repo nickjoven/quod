@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-10-23T19:56:06.599112+00:00",
+  "plan_sha256": "f44be468d96e174d09f575577cb739144d0ca773aaadbf99d110002e08641062",
+  "reviewed_report_sha256": "eebf7a00e29a4a206a0b6bb4912f8f52ccb8f2f9c01767fc494d6a5bad356d28",
+  "reviewed_source_response_sha256": "023e689e6490e49a95ac9e3b1681d2d077d7161a2ee76b894e1f0f47e0896279",
+  "final_review_sha256": "07b394f61bfad0b6eceee09ebd8c19d02388913a7df603cdbd0121216fbee7e3",
+  "tool_sha256": {
+    "package_pass.py": "8cc49bec49d938b5b5704efc5223feae36e0de59ef353de7470126bd9bcaef82",
+    "verify_pass.py": "1d34df92bdef437227687997f0295aedbbc81b233e35fc341cdcf4bcd88ae226",
+    "test_pass.py": "240271dcb6e1f1a73d29e1d7d6d725f052e953358a0c3a69bccb4e0e49cd78b4"
+  },
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "intake/openai-ns/diagnostic/pass2",
+        "-p",
+        "test_pass.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_deleted_comparisons_cannot_pass_vacuously (test_pass.RecordBoundaries.test_deleted_comparisons_cannot_pass_vacuously) ... ok\ntest_duplicate_comparison_cannot_replace_other_case (test_pass.RecordBoundaries.test_duplicate_comparison_cannot_replace_other_case) ... ok\ntest_missing_comparison_quantifiers_is_rejected (test_pass.RecordBoundaries.test_missing_comparison_quantifiers_is_rejected) ... ok\ntest_reader_inference_cannot_be_marked_publisher_assertion (test_pass.RecordBoundaries.test_reader_inference_cannot_be_marked_publisher_assertion) ... ok\ntest_unattributed_claim_cannot_enter_assessment (test_pass.RecordBoundaries.test_unattributed_claim_cannot_enter_assessment) ... ok\ntest_corrupt_blob_rejected_before_materialization (test_pass.TransferIntegrity.test_corrupt_blob_rejected_before_materialization) ... ok\ntest_missing_blob_rejected_before_materialization (test_pass.TransferIntegrity.test_missing_blob_rejected_before_materialization) ... ok\ntest_restore_script_can_bootstrap_outside_checkout (test_pass.TransferIntegrity.test_restore_script_can_bootstrap_outside_checkout) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.092s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "intake/openai-ns/diagnostic/pass2/verify_pass.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"schema_version\": 1,\n  \"plan_sha256\": \"f44be468d96e174d09f575577cb739144d0ca773aaadbf99d110002e08641062\",\n  \"snapshot_files_compared\": 2660,\n  \"claim_records\": 3,\n  \"comparison_records\": 2,\n  \"mechanical_checks\": \"passed\",\n  \"does_not_verify\": [\n    \"truth of editorial judgments\",\n    \"faithfulness of mathematical readings\",\n    \"original announcement HTML\",\n    \"final theorem correctness\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/verify_records.py"
+      ],
+      "exit_code": 0,
+      "stdout": "checked: {'claims': 21, 'manifests': 20, 'exit_records': 11, 'intakes': 1, 'calib': 1}\nrecords: OK\n",
+      "stderr": ""
+    }
+  ],
+  "claims_limited_to": "These checks verify record structure, byte identity and selected transfer failure handling; they do not establish editorial or mathematical truth."
+}

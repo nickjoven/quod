@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "scope": "Journalistic attribution and claim-to-evidence coverage for three published NS statements and two selected intermediate comparisons; no final-theorem correctness verdict.",
+  "prior_exposure": "Analyst has read the previous diagnostic, cited sources and independent critique of that diagnostic. This is an additional pass, not prospective preregistration.",
+  "frozen_utc": "2026-10-23T19:45:20.512340+00:00",
+  "sources": [
+    {
+      "id": "announcement",
+      "url": "https://openai.com/index/navier-stokes-solution/",
+      "locator": "Opening paragraph, final sentence",
+      "capture": "web-tool observation on this pass; direct original HTML previously returned 403; excerpt transcription only"
+    },
+    {
+      "id": "repository",
+      "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/README.md",
+      "locator": "Opening sentence, lines 3-5",
+      "source_commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd"
+    },
+    {
+      "id": "critique",
+      "url": "https://arxiv.org/html/2610.08144v1",
+      "locator": "Introduction, disclaimer before section 2",
+      "source_cache_sha256": "c2a02807b5ab7abb2e8a1c3af9c543c9690d43da919e488a689c0d4fb2da9f9e"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "source_id": "announcement",
+      "quote": "We’re sharing both a writeup of the proof and a formalization in Lean.",
+      "quote_kind": "complete sentence",
+      "locator": "Opening paragraph, final sentence",
+      "reader_interpretation": "A reader might infer that every intermediate argument in the writeup is independently certified by the Lean artifact. This is our interpretation, not an additional quotation.",
+      "evidence_required": "For the literal sharing claim: linked manuscript and public Lean source. For the stronger reader inference: passage-level correspondence of statements and arguments.",
+      "evidence_against": "Missing promised artifact counts against the literal sharing claim; a selected nonidentical intermediate statement limits the stronger certification inference but does not alone contradict sharing.",
+      "boundary": "Artifact availability and two selected passages only; no evaluation of final theorem validity or exhaustive paper coverage."
+    },
+    {
+      "id": "C2",
+      "source_id": "repository",
+      "quote": "This repository contains Lean 4 formalizations of the results presented in",
+      "quote_kind": "opening fragment, not a complete sentence",
+      "locator": "README.md lines 3-5; followed by the NS and Euler paper titles and author attribution",
+      "reader_interpretation": "The scope of results could mean the headline theorems, or could be read more broadly as intermediate paper results. No universal promise of identical proofs is assumed.",
+      "evidence_required": "Separate headline-result coverage in historical records from intermediate statement-and-argument correspondence; inspect exactly named source declarations.",
+      "evidence_against": "A mismatch bears on passage-level correspondence. To contradict headline-result coverage would require different evidence, outside this pass.",
+      "boundary": "NS only, two intermediate examples; Euler and all other manuscript passages unassessed."
+    },
+    {
+      "id": "C3",
+      "source_id": "critique",
+      "quote": "We do not make claims about the correctness of OpenAI’s NL proof, we only make statements about mistranslations into Lean.",
+      "quote_kind": "complete sentence after Disclaimer label",
+      "locator": "Introduction, disclaimer before section 2",
+      "reader_interpretation": "A reader might misreport the correspondence critique as a refutation of the final theorem. That inference is not attributed to the critique authors.",
+      "evidence_required": "Read the disclaimer with the NS examples and assess whether their stated targets concern translation/correspondence.",
+      "evidence_against": "An explicit incompatible theorem-invalidity assertion in the inspected NS discussion would require qualification of this scope statement.",
+      "boundary": "NS examples and introduction only; no review of the paper’s general undecidability theorem."
+    }
+  ],
+  "comparison_dimensions": [
+    "input",
+    "output",
+    "hypotheses",
+    "norm_conventions",
+    "quantifiers",
+    "constant_uniformity",
+    "downstream_use",
+    "coverage_limit"
+  ],
+  "prior_artifact_commit": "d30ff46",
+  "prior_packet_cid": "da42cab7ce13657d85db19e4654bc80a2e556240e5d39f5cff23d0c24459b0c5"
+}

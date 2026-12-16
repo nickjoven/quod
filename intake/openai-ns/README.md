@@ -1,5 +1,23 @@
 # Intake: OpenAI's Navier–Stokes blow-up formalization
 
+The [second-pass reporting assessment](diagnostic/pass2/REPORT.md) follows a
+[claim-to-evidence protocol](diagnostic/pass2/PROTOCOL.md), with exact attribution,
+bounded comparisons, independent review and an explicit evidence-transfer test.
+It assesses reporting coverage rather than final-theorem correctness.
+
+For the 2026-10-23 comparison with the announcement, manuscript and October
+critique, see the [diagnostic report](diagnostic/README.md). That source inspection
+does not replace the historical computations below or claim a fresh kernel replay.
+
+The second pass revises the framing of that first report, which is kept
+unchanged as the record of the first pass. Both were written against quod
+commit `40d5e5e`. They say the ported Lean file is absent, which is incorrect,
+and they do not take into account the fresh run of 2026-10-14 recorded under
+§ Fresh runs below, whose record reached `main` on 2026-11-05, after both
+passes were written. Read the
+[errata and currency note](diagnostic/ERRATA.md) with either one; § Fresh runs
+and [`TRUST.md`](TRUST.md) are the current record.
+
 [N. Joven](https://github.com/nickjoven) — 2026 — [ORCID 0009-0008-0679-0812](https://orcid.org/0009-0008-0679-0812) — CC0 1.0
 
 The first external claim run through quod's gates: the two Clay breakdown

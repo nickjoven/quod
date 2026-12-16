@@ -1,0 +1,1 @@
+We’re sharing both a writeup of the proof and a formalization in Lean.
