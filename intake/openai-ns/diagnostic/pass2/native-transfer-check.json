@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "test": "native export/import of existing Catbus node into empty store",
+  "root_cid": "da42cab7ce13657d85db19e4654bc80a2e556240e5d39f5cff23d0c24459b0c5",
+  "restored_store": "/tmp/ns-native-transfer-s49n4r2l/.ket",
+  "artifact_checks": {
+    "intake/openai-ns/diagnostic/README.md": {
+      "cid": "916d9a6854c6c3831b0901c674d35cad4f1fadf4043d58cc48fd4a2b0367de9e",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error: Content not found: 916d9a6854c6c3831b0901c674d35cad4f1fadf4043d58cc48fd4a2b0367de9e\n"
+    },
+    "intake/openai-ns/diagnostic/inspect_sources.py": {
+      "cid": "17f9a0f6c9222e71ca1a5cd3920b1d768875d81dbe1656aa0ed5bfb1affbbb93",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error: Content not found: 17f9a0f6c9222e71ca1a5cd3920b1d768875d81dbe1656aa0ed5bfb1affbbb93\n"
+    },
+    "intake/openai-ns/diagnostic/source-inspection.json": {
+      "cid": "1fdd91390271f1863c3636e58da1448cc5170bd0d5f7d42bbeb0fe161950b439",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error: Content not found: 1fdd91390271f1863c3636e58da1448cc5170bd0d5f7d42bbeb0fe161950b439\n"
+    },
+    "intake/openai-ns/diagnostic/sources.json": {
+      "cid": "a6105cb1e19b668ec4058f7e7b363b0bed3b92e8b7e812020df1327faa5b6805",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error: Content not found: a6105cb1e19b668ec4058f7e7b363b0bed3b92e8b7e812020df1327faa5b6805\n"
+    },
+    "critique-v1.html": {
+      "cid": "c34df7d76708c30a73e351ec1fa4e09da158dfbc90f350d405d3efd5674ed286",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error: Content not found: c34df7d76708c30a73e351ec1fa4e09da158dfbc90f350d405d3efd5674ed286\n"
+    },
+    "navier-stokes.pdf": {
+      "cid": "b71a1d3a046cfe7f438efca0c57aee4fc74a793ff1a6e22f3419877d8e34424e",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error: Content not found: b71a1d3a046cfe7f438efca0c57aee4fc74a793ff1a6e22f3419877d8e34424e\n"
+    },
+    "clay.pdf": {
+      "cid": "2b97f3de707df5b44d7b6b215954decbbc65ff8f3ead1a6c0bbf6610c4ef8c21",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error: Content not found: 2b97f3de707df5b44d7b6b215954decbbc65ff8f3ead1a6c0bbf6610c4ef8c21\n"
+    },
+    "upstream-head.json": {
+      "cid": "503dc05d6341e5ed04d811221a3ec91a8ab96f58843bd4d36c8264de7254bbf5",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error: Content not found: 503dc05d6341e5ed04d811221a3ec91a8ab96f58843bd4d36c8264de7254bbf5\n"
+    },
+    "upstream-source-archive": {
+      "cid": "4f3a9e4cbe2056f801cc9d6df8b9f74052adbe99cab016291789f090c44a3f9e",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error: Content not found: 4f3a9e4cbe2056f801cc9d6df8b9f74052adbe99cab016291789f090c44a3f9e\n"
+    }
+  },
+  "covers": "Only artifact/public-source CIDs listed by the original audit record; no general claim about ket exports."
+}

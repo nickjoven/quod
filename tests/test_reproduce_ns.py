@@ -71,6 +71,14 @@ def test_check_file_hashes_the_tracked_statement_copy(tmp_path):
     assert not bad["ok"] and bad["mismatch"] == ["sha256"]
 
 
+def test_tracked_port_is_the_recorded_historical_port():
+    # diagnostic/ERRATA.md §2: the record cites the port by its path inside the gitignored build clone
+    # (repo/Intake/...); the tracked copy under port/ must be those bytes, by sha256 and by CID
+    rec = json.load(open(os.path.join(INTAKE, "RESULTS.json")))["evidence_cids"]["repo/Intake/UpstreamNavierStokes.lean"]
+    assert os.path.isfile(R.PORT)
+    assert R.sha256(R.PORT) == rec["sha256"] and R.b3(R.PORT) == rec["cid"]
+
+
 # ----------------------------------------------------------------------------- closure modules
 
 def test_nonstd_modules_drops_the_pinned_libraries_and_keeps_the_proof():
