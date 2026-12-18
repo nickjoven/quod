@@ -103,11 +103,51 @@ def levels(run: dict, n: int) -> dict:
     return out
 
 
+def strip_comments(s: str) -> str:
+    """Remove Lean comments: nested /- ... -/ blocks (doc comments included) and -- to end of line.
+    String literals are not special-cased; a `--` inside a string would be cut, which only shortens
+    the text a screen looks at."""
+    out, i, depth = [], 0, 0
+    while i < len(s):
+        if s.startswith("/-", i):
+            depth += 1; i += 2; continue
+        if depth and s.startswith("-/", i):
+            depth -= 1; i += 2; continue
+        if depth:
+            i += 1; continue
+        if s.startswith("--", i):
+            j = s.find("\n", i)
+            i = len(s) if j < 0 else j
+            continue
+        out.append(s[i]); i += 1
+    return "".join(out)
+
+
+# Entry points through which a script could run a metaprogram or add a declaration, which is the
+# precondition of the 2026-08-02 kernel advisory (its demonstration adds a nested inductive through
+# addDecl from a metaprogram), plus declaration keywords. Matched on comment-stripped text.
+SCREEN = re.compile(r"(?<![\w.])((?:Lean|Meta|Elab)\.(?=\w)|"
+                    r"(?:run_tac|run_cmd|run_elab|elab|elab_rules|macro|macro_rules|syntax|"
+                    r"addDecl|addAndCompile|#eval|#exit|unsafe|implemented_by|extern|"
+                    r"inductive|structure|class|axiom|opaque|instance|def|theorem|lemma|abbrev|"
+                    r"set_option|attribute|import|open\s+Lean)(?!\w))")
+
+
+def screen(run: dict) -> dict:
+    acc_rows = [x for x in run["rows"] if x.get("outcome") == "accepted" and x.get("selfproof_ok") is not False]
+    with_script = [x for x in acc_rows if x.get("script")]
+    hits = sorted({(x["demonstrandum"], m.group(1)) for x in with_script
+                   for m in SCREEN.finditer(strip_comments(x["script"]))})
+    return {"accepted_rows": len(acc_rows), "rows_with_script": len(with_script),
+            "hits": [{"demonstrandum": d, "token": t} for d, t in hits]}
+
+
 def writes_name(row: dict) -> bool:
-    """Does the submitted script text contain the demonstrandum's full or last-component name?"""
+    """Does the submitted script, comments stripped, contain the demonstrandum's full or
+    last-component name?"""
     full = row["demonstrandum"]
     short = full.split(".")[-1]
-    s = row.get("script") or ""
+    s = strip_comments(row.get("script") or "")
     return bool(re.search(r"(?<![\w.])" + re.escape(full) + r"(?!\w)", s)
                 or re.search(r"(?<!\w)" + re.escape(short) + r"(?![\w'])", s))
 
@@ -152,7 +192,7 @@ def main() -> None:
         rec["runs"][k] = {"prover": m.get("prover"),
                           "set": (m.get("set") or {}).get("controls") or "not recorded in the manifest",
                           "statements": n, "rounds_run": m.get("rounds_run"),
-                          "levels": levels(v, n), "selfproof": selfproof(v)}
+                          "levels": levels(v, n), "selfproof": selfproof(v), "screen": screen(v)}
     ks = list(runs)
     for i, x in enumerate(ks):
         for y in ks[i + 1:]:
@@ -167,8 +207,10 @@ def main() -> None:
     rec["method"] = {"interval": "Wilson score, 95%", "difference": "Newcombe hybrid score, 95%",
                      "selfproof": "rows with selfproof_ok == false: the elaborated proof term contains a constant sharing the "
                                   "demonstrandum's lock. script_writes_name counts rejected scripts whose text contains the "
-                                  "theorem's full or last-component name; for tiers B and L, with the name hidden from the "
+                                  "theorem's full or last-component name outside comments; for tiers B and L, with the name hidden from the "
                                   "prompt, that is the recall signal. The rest reach the theorem through elaboration.",
+                     "screen": "accepted rows' scripts, comments stripped, matched against SCREEN (metaprogramming entry "
+                               "points and declaration keywords); tier A and S rows carry a ladder tactic, not a script",
                      "script": "scripts/eval_stats.py", "script_sha256": sha256(os.path.abspath(__file__))}
 
     if a.no_seal:

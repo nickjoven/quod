@@ -59,6 +59,11 @@
     },
     "reached_by_elaboration": 146,
     "proposals": 200
+   },
+   "screen": {
+    "accepted_rows": 50,
+    "rows_with_script": 0,
+    "hits": []
    }
   },
   "test200-S": {
@@ -87,6 +92,11 @@
     },
     "reached_by_elaboration": 108,
     "proposals": 200
+   },
+   "screen": {
+    "accepted_rows": 89,
+    "rows_with_script": 0,
+    "hits": []
    }
   },
   "test200-B": {
@@ -124,6 +134,11 @@
     },
     "reached_by_elaboration": 4,
     "proposals": 210
+   },
+   "screen": {
+    "accepted_rows": 160,
+    "rows_with_script": 160,
+    "hits": []
    }
   },
   "test200-B-r4": {
@@ -161,6 +176,11 @@
     },
     "reached_by_elaboration": 4,
     "proposals": 220
+   },
+   "screen": {
+    "accepted_rows": 166,
+    "rows_with_script": 166,
+    "hits": []
    }
   },
   "test200-L2": {
@@ -202,11 +222,16 @@
     "statements": 13,
     "statements_never_otherwise_accepted": 13,
     "script_writes_name": {
-     "attempts": 31,
-     "statements": 8
+     "attempts": 26,
+     "statements": 7
     },
-    "reached_by_elaboration": 36,
+    "reached_by_elaboration": 41,
     "proposals": 1173
+   },
+   "screen": {
+    "accepted_rows": 34,
+    "rows_with_script": 34,
+    "hits": []
    }
   }
  },
@@ -235,9 +260,10 @@
  "method": {
   "interval": "Wilson score, 95%",
   "difference": "Newcombe hybrid score, 95%",
-  "selfproof": "rows with selfproof_ok == false: the elaborated proof term contains a constant sharing the demonstrandum's lock. script_writes_name counts rejected scripts whose text contains the theorem's full or last-component name; for tiers B and L, with the name hidden from the prompt, that is the recall signal. The rest reach the theorem through elaboration.",
+  "selfproof": "rows with selfproof_ok == false: the elaborated proof term contains a constant sharing the demonstrandum's lock. script_writes_name counts rejected scripts whose text contains the theorem's full or last-component name outside comments; for tiers B and L, with the name hidden from the prompt, that is the recall signal. The rest reach the theorem through elaboration.",
+  "screen": "accepted rows' scripts, comments stripped, matched against SCREEN (metaprogramming entry points and declaration keywords); tier A and S rows carry a ladder tactic, not a script",
   "script": "scripts/eval_stats.py",
-  "script_sha256": "0d58a4d59571a7311700b1248d6a7a7c078bb2cdf6bf6342b3da7fb8d334a1fb"
+  "script_sha256": "abe74ea1833de53cd50eef8772a5d95d85787dd555a43fdb66e94ee920593f8a"
  },
- "cid": "28ca91ec56af67506f1460d223da4d8e7215fdd4cc25bd0cc4bb62fd94ac32c6"
+ "cid": "eabe13754259f0c0c42cfcaf6507ba4993a9df10a70993da81e00dc6fb5ee8cb"
 }
