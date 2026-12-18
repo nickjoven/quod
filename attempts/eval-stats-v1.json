@@ -1,0 +1,223 @@
+{
+ "record": "eval-stats-v1",
+ "inputs": {
+  "test200-A": {
+   "manifest": "attempts/test200-A/manifest-test200-A.json",
+   "manifest_sha256": "8e3963b51071433b5affba28afc050fbea0451415bc5667bc8ec25fec430f28a",
+   "attempts_sha256": "08cf377196028020568bfe67b3fe72a0fbf6f424689df2ac95691f23bd80da5c",
+   "attempts_cid": "41bf4adffe2ed9ca1a06df63f5fb474adaa7b9e0bd277857a92cfd07411fdfa1"
+  },
+  "test200-S": {
+   "manifest": "attempts/test200-S/manifest-test200-S.json",
+   "manifest_sha256": "89a007d9258d49bd1725d6f6ceb84b1f3e6d36100b5f9ec1692a761077ee02ea",
+   "attempts_sha256": "343301625b649528bab37a0b45ed1a766f530319e510e6a9f572ea887ff222d3",
+   "attempts_cid": "6c397dd3f41d73551117336b34dfd100cf5f646dca22b16621838a2620ef3d26"
+  },
+  "test200-B": {
+   "manifest": "attempts/test200-B/manifest-test200-B.json",
+   "manifest_sha256": "ea0813f15aa6eeea392ef85e69d3e251e0a4e9b2ded11048b7287d183fd3181a",
+   "attempts_sha256": "a09af3a0103ff79524195c255743fe77af59c50bae7be6cc663a12f1e0debbab",
+   "attempts_cid": "8e05301820f35b6d6d43c2bac5f079c32057aba68018357b40dac36564b54a5d"
+  },
+  "test200-B-r4": {
+   "manifest": "attempts/test200-B-r4/manifest-test200-B-r4.json",
+   "manifest_sha256": "4f836edce261728ad6dc3cdbe813131984c9d1775e5d98f6f0c3eee185e29e0d",
+   "attempts_sha256": "4164fbc44851b14eebb9228135c030fd50f9d704d3b60bc12540204fa869e541",
+   "attempts_cid": "a992fc73fa2eea6d3915bcbc3a994d35bb74f45fd67d37c0ab3bd50e7629357d"
+  },
+  "test200-L2": {
+   "manifest": "attempts/test200-L2/manifest-test200-L2.json",
+   "manifest_sha256": "87bb7403217ca3b8a4b6e7f79426d785b9984e600ce0a34ea0a81c251caeba37",
+   "attempts_sha256": "b7038d13ad247211ca68b8d61015d7c1ad159aa45ed32edc154a0c31113fa816",
+   "attempts_cid": "38f8d5cd633cb076103b81e5add8ca208153866f8a73d54597045e299c64ecc7"
+  }
+ },
+ "runs": {
+  "test200-A": {
+   "prover": "ladder-A",
+   "set": "not recorded in the manifest",
+   "statements": 200,
+   "rounds_run": null,
+   "levels": {
+    "all": {
+     "accepted": 50,
+     "n": 200,
+     "rate": 0.25,
+     "wilson95": [
+      0.1951,
+      0.3143
+     ]
+    }
+   },
+   "selfproof": {
+    "attempts": 146,
+    "naming_the_hidden_theorem": 144,
+    "statements": 146,
+    "statements_never_otherwise_accepted": 146,
+    "proposals": 200
+   }
+  },
+  "test200-S": {
+   "prover": "ladder-S",
+   "set": "not recorded in the manifest",
+   "statements": 200,
+   "rounds_run": null,
+   "levels": {
+    "all": {
+     "accepted": 89,
+     "n": 200,
+     "rate": 0.445,
+     "wilson95": [
+      0.3778,
+      0.5143
+     ]
+    }
+   },
+   "selfproof": {
+    "attempts": 108,
+    "naming_the_hidden_theorem": 108,
+    "statements": 108,
+    "statements_never_otherwise_accepted": 108,
+    "proposals": 200
+   }
+  },
+  "test200-B": {
+   "prover": "tier-B",
+   "set": "attempts/controls-1337.json",
+   "statements": 200,
+   "rounds_run": 3,
+   "levels": {
+    "rounds(1)": {
+     "accepted": 137,
+     "n": 200,
+     "rate": 0.685,
+     "wilson95": [
+      0.6177,
+      0.7454
+     ]
+    },
+    "rounds(3)": {
+     "accepted": 160,
+     "n": 200,
+     "rate": 0.8,
+     "wilson95": [
+      0.7391,
+      0.8495
+     ]
+    }
+   },
+   "selfproof": {
+    "attempts": 6,
+    "naming_the_hidden_theorem": 6,
+    "statements": 6,
+    "statements_never_otherwise_accepted": 3,
+    "proposals": 210
+   }
+  },
+  "test200-B-r4": {
+   "prover": "tier-B",
+   "set": "attempts/controls-1337.json",
+   "statements": 200,
+   "rounds_run": 4,
+   "levels": {
+    "rounds(1)": {
+     "accepted": 137,
+     "n": 200,
+     "rate": 0.685,
+     "wilson95": [
+      0.6177,
+      0.7454
+     ]
+    },
+    "rounds(4)": {
+     "accepted": 166,
+     "n": 200,
+     "rate": 0.83,
+     "wilson95": [
+      0.7718,
+      0.8757
+     ]
+    }
+   },
+   "selfproof": {
+    "attempts": 6,
+    "naming_the_hidden_theorem": 6,
+    "statements": 6,
+    "statements_never_otherwise_accepted": 3,
+    "proposals": 220
+   }
+  },
+  "test200-L2": {
+   "prover": "tier-L-goedel-v2-8b-sig",
+   "set": "attempts/controls-2026.json",
+   "statements": 200,
+   "rounds_run": 8,
+   "levels": {
+    "rounds(1)": {
+     "accepted": 19,
+     "n": 200,
+     "rate": 0.095,
+     "wilson95": [
+      0.0617,
+      0.1436
+     ]
+    },
+    "rounds(4)": {
+     "accepted": 27,
+     "n": 200,
+     "rate": 0.135,
+     "wilson95": [
+      0.0945,
+      0.1893
+     ]
+    },
+    "rounds(8)": {
+     "accepted": 34,
+     "n": 200,
+     "rate": 0.17,
+     "wilson95": [
+      0.1243,
+      0.2282
+     ]
+    }
+   },
+   "selfproof": {
+    "attempts": 67,
+    "naming_the_hidden_theorem": 67,
+    "statements": 13,
+    "statements_never_otherwise_accepted": 13,
+    "proposals": 1173
+   }
+  }
+ },
+ "overlap": {
+  "test200-A|test200-S": 0,
+  "test200-A|test200-B": 200,
+  "test200-A|test200-B-r4": 200,
+  "test200-A|test200-L2": 0,
+  "test200-S|test200-B": 0,
+  "test200-S|test200-B-r4": 0,
+  "test200-S|test200-L2": 0,
+  "test200-B|test200-B-r4": 200,
+  "test200-B|test200-L2": 0,
+  "test200-B-r4|test200-L2": 0
+ },
+ "comparisons": {
+  "tierB_minus_tierL_at_1_round": {
+   "difference": 0.59,
+   "newcombe95": [
+    0.5069,
+    0.659
+   ],
+   "valid_as": "independent samples only: the runs used different control sets (overlap 0), so no paired test applies"
+  }
+ },
+ "method": {
+  "interval": "Wilson score, 95%",
+  "difference": "Newcombe hybrid score, 95%",
+  "selfproof": "rows with selfproof_ok == false; offenders are constants sharing the demonstrandum's lock. For tiers A and S the offender comes from library search (exact?), which is expected; for tiers B and L it was written by the model with the name hidden, a recall signal.",
+  "script": "scripts/eval_stats.py",
+  "script_sha256": "ddf5291dc35138ab140faaebf71ba6360edd3668e116e4a476dc71373c7e2cf0"
+ },
+ "cid": "59292393400b5b0dc6cb0c663ea1e15b7f17c21d433a3bb8d6039d64444f26d4"
+}
