@@ -4,7 +4,7 @@ Status: **draft, not frozen**. Nothing here has run. Each experiment freezes
 its own pre-manifest (set, prover config, any threshold, cap) before its first
 request, as every run in `ATTEMPTS.md` did. Rates, intervals, overlaps and
 self-proof counts below come from `attempts/eval-stats-v1.json` (CID
-`eabe1375…`, recomputed from the sealed test manifests by
+`80b7aed7…`, recomputed from the sealed test manifests by
 `scripts/eval_stats.py`); other figures name their own record. Related work
 is in `RELATED-WORK.md` (Q-35).
 
@@ -17,14 +17,15 @@ is in `RELATED-WORK.md` (Q-35).
 | Tier B and tier L sets | Disjoint: tier B ran on `controls-1337` test, tier L on `controls-2026` test, overlap 0. Only an unpaired comparison is valid (B minus L at 1 round: 0.59, Newcombe 95% 0.51–0.66). A draft write-up outside this repository described them as "the same 200"; that is wrong. |
 | Self-proof rejections | Tier L: 67 rejections on 13 statements, none of which it proved otherwise. In 26 of them, on 7 statements, the script's text outside comments contains the theorem's full or last-component name although the prompt hid it; the other 41 reach the theorem through elaboration (`inferInstance`, `simp`, `aesop`). Tier B: 6 rejections on 6 statements, 2 writing the name. Both provers were trained on Mathlib, so acceptance on Mathlib theorems mixes proving with recall. The written-name count measures recall only approximately (a last-component name can coincide with a lemma in another namespace), and elaboration-reached rejections say nothing either way. |
 | 0 of 50 negated statements accepted, both tiers (`exit3-tierB.json`, `exit3-tierL2.json`) | Low power: tier B proposed only 10 scripts against the 50 negations (40 responses had none), tier L 88 over 200 attempts. A sanity check, not evidence of soundness. |
-| "Independent replay" by lean4checker (README) | lean4checker re-runs the same Lean kernel on a replayed environment; it is not an independent kernel, and it is now deprecated in favour of the toolchain's `leanchecker` (v4.28+). A kernel soundness bug admits axiom-free proofs of false statements that `leanchecker` accepts (oss-security, 2026-08-02, which lists releases through v4.31.0). The fix, lean4 PR 14577 merged 2026-07-28, is by ancestry in no stable tag before v4.34.0 (not in v4.32.0, v4.33.0 or v4.33.1, and no backport is named in their release notes). The advisory's demonstration runs a metaprogram that adds a crafted nested inductive through `addDecl`; a tactic block could reach that through `run_tac` or `elab` without any declaration keyword. None of the 200 accepted tier B and tier L scripts, with comments stripped, contains a metaprogramming entry point or a declaration keyword (the record's `screen` section; tier A and S proofs are single library tactics). The screen covers the test runs only. The paper must say this, and the README wording has changed. |
+| "Independent replay" by lean4checker (README) | lean4checker re-runs the same Lean kernel on a replayed environment; it is not an independent kernel, and it is now deprecated in favour of the toolchain's `leanchecker` (v4.28+). A kernel soundness bug admits axiom-free proofs of false statements that `leanchecker` accepts (oss-security, 2026-08-02, which lists releases through v4.31.0). The fix, lean4 PR 14577 merged 2026-07-28, is by ancestry in no stable tag before v4.34.0 (not in v4.32.0, v4.33.0 or v4.33.1, and no backport is named in their release notes). The advisory's demonstration runs a metaprogram that adds a crafted nested inductive through `addDecl`; a tactic block could reach that through `run_tac` or `elab` without any declaration keyword. None of the 200 accepted tier B and tier L scripts, with comments removed and string and char literals emptied, contains a metaprogramming entry point or a declaration keyword; a second pass over the raw text finds three words, all inside comments (the record's `screen` section; tier A and S proofs are single library tactics). The screen is a lexical check on non-adversarial prover output, not a guarantee against a script written to evade it, and it covers the test runs only. The paper must say this, and the README wording has changed. |
 | Budgets: B up to 4 rounds with extended thinking, L 8 rounds of sampling | Not matched in compute, so a ratio of acceptance rates has no fixed unit. |
 
 ## Claims v2 is built to test
 
 - **C1 (harness fidelity).** Through quod's gates, Goedel-Prover-V2-8B
-  reaches its published miniF2F score within sampling error when run at the
-  authors' environment and budget.
+  reaches its published miniF2F pass@32 within sampling error when run at the
+  authors' Lean environment, statement set and token budget (precision as E2
+  states; a gap is attributed to precision only after the bf16 run, if any).
 - **C2 (paired gap).** On the same statements, tier B accepts more than tier L
   at every matched budget, measured in rounds and in output tokens.
 - **C3 (recall).** Acceptance on Mathlib theorems overstates proving ability:
@@ -40,8 +41,10 @@ is in `RELATED-WORK.md` (Q-35).
 ## Experiments
 
 **E0. Soundness of acceptance.** (a) Record the screen above (metaprogramming
-entry points and declaration keywords, comments stripped) for every run,
-pilots included. (b) Replace "independent replay" with what is run. (c) New
+entry points and declaration keywords, on literal- and comment-stripped text,
+with a raw-text backstop whose hits are inspected by hand) for every run,
+pilots included. It is a lexical check on prover output; a hit stops the
+record until the script is read. (b) Replace "independent replay" with what is run. (c) New
 v2 runs use a toolchain with the kernel fix (v4.34.0 or later), which E4c
 needs anyway, except E2, which must run at its authors' pin (Lean
 4.9.0-rc1, inside the affected range): there the screen is applied to every
@@ -74,10 +77,14 @@ chain of thought, Q4_K_M) on the same statements, to measure what tier L's
 own settings cost. Record dropped statements with reasons. Cost: 244
 problems at 32 samples and 10,000 to 30,000 output tokens each is about 78M
 to 234M tokens; at the 4070's observed aggregate rate under tier L
-(2,227,707 output tokens in 12,827 s, about 174 tokens/s, a lower bound since
-that time includes gating) that is roughly 125 to 375 GPU-hours. So E2
-starts at pass@8 on all 244, which is enough to see whether the harness is
-near the published curve, and extends only if that is ambiguous.
+(2,227,707 output tokens in 12,827 s, about 174 tokens/s, measured with
+Q4_K_M, 3000-token outputs and 4 slots) that is roughly 125 to 375 GPU-hours.
+A 30,000-token Q8_0 run fits fewer parallel slots, so these hours are likely
+underestimates. Goedel's authors publish no pass@8 for the 8B model, so E2
+starts with the full pass@32 on a seeded random subset of 61 of the 244
+problems (a quarter, about the cost of pass@8 on all), comparable with the
+published figure within a wider interval, and extends to all 244 only if
+that is ambiguous.
 
 **E3. Quantization.** Q4_K_M and Q8_0 converted from
 `Goedel-LM/Goedel-Prover-V2-8B@dfd02e6` with llama.cpp `930e2fa59` (the
@@ -146,7 +153,7 @@ set is drawn by the A1 rule. E1 is ungated for the reason given there.
 | E0 (a, b), E4a, E5 on v1 records | nothing | 0 |
 | E3 rebuild and hash check | CPU, about 50 GB disk | 0 |
 | E1 | a GPU, about 3.5 h on the 4070 | 0 |
-| E2 | Lean 4.9.0-rc1 and Mathlib `2f65ba7` built as an intake; about 30 to 95 GPU-hours at pass@8 on the 4070's rate, up to about 375 at pass@32 | 0, or a rented 24 GB card for bf16 (owner approval) |
+| E2 | Lean 4.9.0-rc1 and Mathlib `2f65ba7` built as an intake; pass@32 on 61 problems, about 30 to 95 GPU-hours at the 4070's tier L rate (likely more at 30,000 tokens), up to about 375 for all 244 | 0, or a rented 24 GB card for bf16 (owner approval) |
 | E6 | ROCm working on the RX 9070 XT (current Adrenalin driver, ROCm with the WSL bridge library), homeserv's GPU lock working on that box | 0 |
 | E4b | generator work, then GPU hours, then tier B on the restated set | tier B: about $33 per 200 statements at 3 rounds (`test200-B`), owner approval |
 | E4c | harness at a newer pin, then both tiers | as E4b |

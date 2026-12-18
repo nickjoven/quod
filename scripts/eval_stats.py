@@ -103,43 +103,97 @@ def levels(run: dict, n: int) -> dict:
     return out
 
 
+IDENT_CHAR = re.compile(r"[\w.'!?\u00c0-\uffff]")
+RAW_OPEN = re.compile(r'r(#*)"')
+CHAR_LIT = re.compile(r"'(?:\\.|[^\\'\n])'")
+
+
 def strip_comments(s: str) -> str:
-    """Remove Lean comments: nested /- ... -/ blocks (doc comments included) and -- to end of line.
-    String literals are not special-cased; a `--` inside a string would be cut, which only shortens
-    the text a screen looks at."""
-    out, i, depth = [], 0, 0
-    while i < len(s):
+    """Lean source with comments removed and string and char literal contents emptied.
+
+    Handles nested /- ... -/ blocks (doc comments included), -- to end of line, "..." strings with
+    backslash escapes, raw strings r"..." and r#"..."#, and char literals 'x' (a ' that follows an
+    identifier character is a prime, not a literal). A literal's contents can run nothing, and
+    emptying them keeps a "--" or "/-" inside a string from hiding the code after it. An unclosed
+    literal or comment runs to the end of the text; the raw-text screen below still sees that text."""
+    out, i, n = [], 0, len(s)
+    while i < n:
+        c = s[i]
         if s.startswith("/-", i):
-            depth += 1; i += 2; continue
-        if depth and s.startswith("-/", i):
-            depth -= 1; i += 2; continue
-        if depth:
-            i += 1; continue
-        if s.startswith("--", i):
-            j = s.find("\n", i)
-            i = len(s) if j < 0 else j
+            depth, i = 1, i + 2
+            while i < n and depth:
+                if s.startswith("/-", i):
+                    depth, i = depth + 1, i + 2
+                elif s.startswith("-/", i):
+                    depth, i = depth - 1, i + 2
+                else:
+                    i += 1
+            out.append(" ")
             continue
-        out.append(s[i]); i += 1
+        if s.startswith("--", i):
+            k = s.find("\n", i)
+            i = n if k < 0 else k
+            continue
+        prev = s[i - 1] if i else ""
+        m = RAW_OPEN.match(s, i)
+        if m and not (prev and IDENT_CHAR.match(prev)):
+            close = '"' + m.group(1)
+            k = s.find(close, m.end())
+            i = n if k < 0 else k + len(close)
+            out.append('""')
+            continue
+        if c == '"':
+            i += 1
+            while i < n and s[i] != '"':
+                i += 2 if s[i] == "\\" else 1
+            i += 1
+            out.append('""')
+            continue
+        if c == "'" and not (prev and IDENT_CHAR.match(prev)):
+            m = CHAR_LIT.match(s, i)
+            if m:
+                i = m.end()
+                out.append("' '")
+                continue
+        out.append(c)
+        i += 1
     return "".join(out)
 
 
-# Entry points through which a script could run a metaprogram or add a declaration, which is the
-# precondition of the 2026-08-02 kernel advisory (its demonstration adds a nested inductive through
-# addDecl from a metaprogram), plus declaration keywords. Matched on comment-stripped text.
-SCREEN = re.compile(r"(?<![\w.])((?:Lean|Meta|Elab)\.(?=\w)|"
-                    r"(?:run_tac|run_cmd|run_elab|elab|elab_rules|macro|macro_rules|syntax|"
-                    r"addDecl|addAndCompile|#eval|#exit|unsafe|implemented_by|extern|"
-                    r"inductive|structure|class|axiom|opaque|instance|def|theorem|lemma|abbrev|"
-                    r"set_option|attribute|import|open\s+Lean)(?!\w))")
+def normalize_names(s: str) -> str:
+    """Drop identifier quoting and the _root_ prefix, so «Lean».addDecl and _root_.Lean.addDecl
+    read as Lean.addDecl."""
+    return s.replace("\u00ab", "").replace("\u00bb", "").replace("_root_.", "")
+
+
+# Entry points through which a script could run a metaprogram, add a declaration or change the
+# environment, the precondition of the 2026-08-02 kernel advisory (its demonstration adds a nested
+# inductive through addDecl from a metaprogram), plus declaration keywords. A lexical check on
+# prover output, not a guarantee against adversarial input.
+SCREEN = re.compile(r"(?<![\w.])((?:Lean|Meta|Elab|Std)\.(?=\w)|"
+                    r"(?:run_tac|run_cmd|run_elab|run_meta|by_elab|elab|elab_rules|macro|macro_rules|"
+                    r"syntax|declare_syntax_cat|notation|infix|infixl|infixr|prefix|postfix|"
+                    r"simproc|simproc_decl|dsimproc|initialize|builtin_initialize|"
+                    r"addDecl|addAndCompile|#eval|#exit|#print|unsafe|implemented_by|extern|"
+                    r"mutual|inductive|structure|class|axiom|opaque|instance|def|theorem|lemma|abbrev|"
+                    r"example|set_option|attribute|import|open\s+Lean|namespace|section|variable)(?!\w))")
 
 
 def screen(run: dict) -> dict:
+    """Screen accepted scripts twice: on comment- and literal-stripped text (the result), and on the
+    raw text (a backstop whose hits are listed for inspection; words inside comments land here)."""
     acc_rows = [x for x in run["rows"] if x.get("outcome") == "accepted" and x.get("selfproof_ok") is not False]
     with_script = [x for x in acc_rows if x.get("script")]
-    hits = sorted({(x["demonstrandum"], m.group(1)) for x in with_script
-                   for m in SCREEN.finditer(strip_comments(x["script"]))})
+    hits, raw = [], []
+    for x in with_script:
+        for m in SCREEN.finditer(normalize_names(strip_comments(x["script"]))):
+            hits.append((x["demonstrandum"], x.get("round"), m.group(1)))
+        for m in SCREEN.finditer(normalize_names(x["script"])):
+            raw.append((x["demonstrandum"], x.get("round"), m.group(1)))
+    fmt = lambda h: [{"demonstrandum": d, "round": rd, "token": t} for d, rd, t in sorted(set(h), key=str)]
     return {"accepted_rows": len(acc_rows), "rows_with_script": len(with_script),
-            "hits": [{"demonstrandum": d, "token": t} for d, t in hits]}
+            "rows_with_hits": len({(d, rd) for d, rd, _ in hits}), "hits": fmt(hits),
+            "raw_text_hits": fmt(raw)}
 
 
 def writes_name(row: dict) -> bool:

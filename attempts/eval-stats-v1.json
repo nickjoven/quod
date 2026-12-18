@@ -63,7 +63,9 @@
    "screen": {
     "accepted_rows": 50,
     "rows_with_script": 0,
-    "hits": []
+    "rows_with_hits": 0,
+    "hits": [],
+    "raw_text_hits": []
    }
   },
   "test200-S": {
@@ -96,7 +98,9 @@
    "screen": {
     "accepted_rows": 89,
     "rows_with_script": 0,
-    "hits": []
+    "rows_with_hits": 0,
+    "hits": [],
+    "raw_text_hits": []
    }
   },
   "test200-B": {
@@ -138,7 +142,9 @@
    "screen": {
     "accepted_rows": 160,
     "rows_with_script": 160,
-    "hits": []
+    "rows_with_hits": 0,
+    "hits": [],
+    "raw_text_hits": []
    }
   },
   "test200-B-r4": {
@@ -180,7 +186,9 @@
    "screen": {
     "accepted_rows": 166,
     "rows_with_script": 166,
-    "hits": []
+    "rows_with_hits": 0,
+    "hits": [],
+    "raw_text_hits": []
    }
   },
   "test200-L2": {
@@ -231,7 +239,25 @@
    "screen": {
     "accepted_rows": 34,
     "rows_with_script": 34,
-    "hits": []
+    "rows_with_hits": 0,
+    "hits": [],
+    "raw_text_hits": [
+     {
+      "demonstrandum": "CategoryTheory.Over.forget_map",
+      "round": 1,
+      "token": "structure"
+     },
+     {
+      "demonstrandum": "CochainComplex.ConnectData.cochainComplex_d",
+      "round": 1,
+      "token": "structure"
+     },
+     {
+      "demonstrandum": "Matrix.smul_empty",
+      "round": 2,
+      "token": "instance"
+     }
+    ]
    }
   }
  },
@@ -263,7 +289,7 @@
   "selfproof": "rows with selfproof_ok == false: the elaborated proof term contains a constant sharing the demonstrandum's lock. script_writes_name counts rejected scripts whose text contains the theorem's full or last-component name outside comments; for tiers B and L, with the name hidden from the prompt, that is the recall signal. The rest reach the theorem through elaboration.",
   "screen": "accepted rows' scripts, comments stripped, matched against SCREEN (metaprogramming entry points and declaration keywords); tier A and S rows carry a ladder tactic, not a script",
   "script": "scripts/eval_stats.py",
-  "script_sha256": "abe74ea1833de53cd50eef8772a5d95d85787dd555a43fdb66e94ee920593f8a"
+  "script_sha256": "683020ac8459af2ace915f9f830774a843f453ec89a5b9cd17b33f1510c3db19"
  },
- "cid": "eabe13754259f0c0c42cfcaf6507ba4993a9df10a70993da81e00dc6fb5ee8cb"
+ "cid": "80b7aed799a747ca430bf0967483e4d362ddcd8c55f0f2075e506b17d6fa678d"
 }
