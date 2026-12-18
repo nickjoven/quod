@@ -289,7 +289,7 @@
   "selfproof": "rows with selfproof_ok == false: the elaborated proof term contains a constant sharing the demonstrandum's lock. script_writes_name counts rejected scripts whose text contains the theorem's full or last-component name outside comments; for tiers B and L, with the name hidden from the prompt, that is the recall signal. The rest reach the theorem through elaboration.",
   "screen": "accepted rows' scripts, comments stripped, matched against SCREEN (metaprogramming entry points and declaration keywords); tier A and S rows carry a ladder tactic, not a script",
   "script": "scripts/eval_stats.py",
-  "script_sha256": "683020ac8459af2ace915f9f830774a843f453ec89a5b9cd17b33f1510c3db19"
+  "script_sha256": "e57448c8a27c7b2006757e0e43a2317974e30d77dc49fc855a4b376e122efa2e"
  },
- "cid": "80b7aed799a747ca430bf0967483e4d362ddcd8c55f0f2075e506b17d6fa678d"
+ "cid": "31b7d67d18eaca00ad008b664a8f35f89e88688844fc99981bb2e8795fd23409"
 }

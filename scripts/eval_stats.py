@@ -103,7 +103,9 @@ def levels(run: dict, n: int) -> dict:
     return out
 
 
-IDENT_CHAR = re.compile(r"[\w.'!?\u00c0-\uffff]")
+# Characters that can end a Lean identifier: Unicode letters and digits (\w), _, ., primes, !, ?,
+# and subscripts. Symbols such as ↦ or ⟨ are not, so a ' after them opens a char literal.
+IDENT_CHAR = re.compile(r"[\w.'!?\u2080-\u209c\u1d62-\u1d6a]")
 RAW_OPEN = re.compile(r'r(#*)"')
 CHAR_LIT = re.compile(r"'(?:\\.|[^\\'\n])'")
 
@@ -113,9 +115,11 @@ def strip_comments(s: str) -> str:
 
     Handles nested /- ... -/ blocks (doc comments included), -- to end of line, "..." strings with
     backslash escapes, raw strings r"..." and r#"..."#, and char literals 'x' (a ' that follows an
-    identifier character is a prime, not a literal). A literal's contents can run nothing, and
-    emptying them keeps a "--" or "/-" inside a string from hiding the code after it. An unclosed
-    literal or comment runs to the end of the text; the raw-text screen below still sees that text."""
+    identifier character is a prime, not a literal). A plain literal's contents run nothing and are
+    emptied, which keeps a "--" or "/-" inside a string from hiding the code after it; the {...}
+    segments of any string are kept, because in an interpolated string (s!, m!, f!, throwError)
+    they are code. An unclosed literal or comment runs to the end of the text; the raw-text screen
+    below still sees that text."""
     out, i, n = [], 0, len(s)
     while i < n:
         c = s[i]
@@ -144,10 +148,22 @@ def strip_comments(s: str) -> str:
             continue
         if c == '"':
             i += 1
+            kept = []
             while i < n and s[i] != '"':
-                i += 2 if s[i] == "\\" else 1
+                if s[i] == "\\":
+                    i += 2
+                    continue
+                if s[i] == "{":
+                    depth, k = 1, i + 1
+                    while k < n and depth and s[k] != '"':
+                        depth += {"{": 1, "}": -1}.get(s[k], 0)
+                        k += 1
+                    kept.append(" " + s[i + 1:k - 1 if depth == 0 else k] + " ")
+                    i = k
+                    continue
+                i += 1
             i += 1
-            out.append('""')
+            out.append('""' + "".join(kept))
             continue
         if c == "'" and not (prev and IDENT_CHAR.match(prev)):
             m = CHAR_LIT.match(s, i)

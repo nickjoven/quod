@@ -4,7 +4,7 @@ Status: **draft, not frozen**. Nothing here has run. Each experiment freezes
 its own pre-manifest (set, prover config, any threshold, cap) before its first
 request, as every run in `ATTEMPTS.md` did. Rates, intervals, overlaps and
 self-proof counts below come from `attempts/eval-stats-v1.json` (CID
-`80b7aed7…`, recomputed from the sealed test manifests by
+`31b7d67d…`, recomputed from the sealed test manifests by
 `scripts/eval_stats.py`); other figures name their own record. Related work
 is in `RELATED-WORK.md` (Q-35).
 
@@ -43,8 +43,8 @@ is in `RELATED-WORK.md` (Q-35).
 **E0. Soundness of acceptance.** (a) Record the screen above (metaprogramming
 entry points and declaration keywords, on literal- and comment-stripped text,
 with a raw-text backstop whose hits are inspected by hand) for every run,
-pilots included. It is a lexical check on prover output; a hit stops the
-record until the script is read. (b) Replace "independent replay" with what is run. (c) New
+pilots included. It is a lexical check on prover output; a hit in either pass, the raw-text
+backstop included, stops the record until the script is read. (b) Replace "independent replay" with what is run. (c) New
 v2 runs use a toolchain with the kernel fix (v4.34.0 or later), which E4c
 needs anyway, except E2, which must run at its authors' pin (Lean
 4.9.0-rc1, inside the affected range): there the screen is applied to every
@@ -82,7 +82,7 @@ Q4_K_M, 3000-token outputs and 4 slots) that is roughly 125 to 375 GPU-hours.
 A 30,000-token Q8_0 run fits fewer parallel slots, so these hours are likely
 underestimates. Goedel's authors publish no pass@8 for the 8B model, so E2
 starts with the full pass@32 on a seeded random subset of 61 of the 244
-problems (a quarter, about the cost of pass@8 on all), comparable with the
+problems (a quarter, about the cost of pass@8 on all; the seed and the problem list sealed in E2's pre-manifest), comparable with the
 published figure within a wider interval, and extends to all 244 only if
 that is ambiguous.
 
