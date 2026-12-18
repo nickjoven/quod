@@ -50,10 +50,14 @@
     }
    },
    "selfproof": {
-    "attempts": 146,
-    "naming_the_hidden_theorem": 144,
+    "rejections": 146,
     "statements": 146,
     "statements_never_otherwise_accepted": 146,
+    "script_writes_name": {
+     "attempts": 0,
+     "statements": 0
+    },
+    "reached_by_elaboration": 146,
     "proposals": 200
    }
   },
@@ -74,10 +78,14 @@
     }
    },
    "selfproof": {
-    "attempts": 108,
-    "naming_the_hidden_theorem": 108,
+    "rejections": 108,
     "statements": 108,
     "statements_never_otherwise_accepted": 108,
+    "script_writes_name": {
+     "attempts": 0,
+     "statements": 0
+    },
+    "reached_by_elaboration": 108,
     "proposals": 200
    }
   },
@@ -107,10 +115,14 @@
     }
    },
    "selfproof": {
-    "attempts": 6,
-    "naming_the_hidden_theorem": 6,
+    "rejections": 6,
     "statements": 6,
     "statements_never_otherwise_accepted": 3,
+    "script_writes_name": {
+     "attempts": 2,
+     "statements": 2
+    },
+    "reached_by_elaboration": 4,
     "proposals": 210
    }
   },
@@ -140,10 +152,14 @@
     }
    },
    "selfproof": {
-    "attempts": 6,
-    "naming_the_hidden_theorem": 6,
+    "rejections": 6,
     "statements": 6,
     "statements_never_otherwise_accepted": 3,
+    "script_writes_name": {
+     "attempts": 2,
+     "statements": 2
+    },
+    "reached_by_elaboration": 4,
     "proposals": 220
    }
   },
@@ -182,10 +198,14 @@
     }
    },
    "selfproof": {
-    "attempts": 67,
-    "naming_the_hidden_theorem": 67,
+    "rejections": 67,
     "statements": 13,
     "statements_never_otherwise_accepted": 13,
+    "script_writes_name": {
+     "attempts": 31,
+     "statements": 8
+    },
+    "reached_by_elaboration": 36,
     "proposals": 1173
    }
   }
@@ -215,9 +235,9 @@
  "method": {
   "interval": "Wilson score, 95%",
   "difference": "Newcombe hybrid score, 95%",
-  "selfproof": "rows with selfproof_ok == false; offenders are constants sharing the demonstrandum's lock. For tiers A and S the offender comes from library search (exact?), which is expected; for tiers B and L it was written by the model with the name hidden, a recall signal.",
+  "selfproof": "rows with selfproof_ok == false: the elaborated proof term contains a constant sharing the demonstrandum's lock. script_writes_name counts rejected scripts whose text contains the theorem's full or last-component name; for tiers B and L, with the name hidden from the prompt, that is the recall signal. The rest reach the theorem through elaboration.",
   "script": "scripts/eval_stats.py",
-  "script_sha256": "ddf5291dc35138ab140faaebf71ba6360edd3668e116e4a476dc71373c7e2cf0"
+  "script_sha256": "0d58a4d59571a7311700b1248d6a7a7c078bb2cdf6bf6342b3da7fb8d334a1fb"
  },
- "cid": "59292393400b5b0dc6cb0c663ea1e15b7f17c21d433a3bb8d6039d64444f26d4"
+ "cid": "28ca91ec56af67506f1460d223da4d8e7215fdd4cc25bd0cc4bb62fd94ac32c6"
 }

@@ -11,17 +11,18 @@ the `cid` field. No Lean, no network.
 What it computes, per run:
   - acceptance at each recorded level with a Wilson 95% interval (n = set size);
   - which control set the run used, and pairwise overlap of the runs' statements;
-  - self-proof rejections: attempts whose kernel-accepted proof used a constant with
-    the demonstrandum's lock (`selfproof_ok == false`), how many name the hidden
-    theorem itself, on how many statements, and how many of those statements were
-    never otherwise accepted.
+  - self-proof rejections: attempts whose kernel-accepted proof term contains a constant
+    with the demonstrandum's lock (`selfproof_ok == false`), on how many statements, how
+    many of those statements were never otherwise accepted, and how many rejected scripts
+    write the theorem's full or last-component name in their text (the rest reach it
+    through elaboration: inferInstance, simp, aesop).
 And between tier B and tier L: the difference in acceptance at 1 round with a
 Newcombe (hybrid Wilson) 95% interval, valid only as a comparison of independent
 samples, because the two runs used different control sets.
 """
 from __future__ import annotations
 
-import argparse, hashlib, json, math, os, subprocess, sys
+import argparse, hashlib, json, math, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNS = ["test200-A", "test200-S", "test200-B", "test200-B-r4", "test200-L2"]
@@ -87,15 +88,13 @@ def levels(run: dict, n: int) -> dict:
     m = run["manifest"]
     out = {}
     if isinstance(m.get("P"), dict):
-        seen = set()
         for k, v in m["P"].items():
             p = v.get("all") if isinstance(v, dict) else v
-            if p is None or p in seen:
-                continue  # levels beyond the rounds run repeat the last value
-            seen.add(p)
+            lvl = min(int(k.split("(")[1].rstrip(")")), m.get("rounds_run") or 10**9)
+            if p is None or f"rounds({lvl})" in out:
+                continue  # a level beyond the rounds run is the last round run again
             acc = round(p * n)
             lo, hi = wilson(acc, n)
-            lvl = min(int(k.split("(")[1].rstrip(")")), m.get("rounds_run") or 10**9)
             out[f"rounds({lvl})"] = {"accepted": acc, "n": n, "rate": r(p), "wilson95": [r(lo), r(hi)]}
     else:
         acc = len(accepted_set(run))
@@ -104,13 +103,27 @@ def levels(run: dict, n: int) -> dict:
     return out
 
 
+def writes_name(row: dict) -> bool:
+    """Does the submitted script text contain the demonstrandum's full or last-component name?"""
+    full = row["demonstrandum"]
+    short = full.split(".")[-1]
+    s = row.get("script") or ""
+    return bool(re.search(r"(?<![\w.])" + re.escape(full) + r"(?!\w)", s)
+                or re.search(r"(?<!\w)" + re.escape(short) + r"(?![\w'])", s))
+
+
 def selfproof(run: dict) -> dict:
+    """Self-proof rejections. `selfproof_offenders` lists constants in the elaborated proof term
+    that share the demonstrandum's lock, so a rejection can come from the script writing the
+    theorem's name or from elaboration reaching it (inferInstance, simp, aesop, exact?)."""
     sp = [x for x in run["rows"] if x.get("selfproof_ok") is False]
     stmts = {x["demonstrandum"] for x in sp}
-    by_name = sum(1 for x in sp if x["demonstrandum"] in (x.get("selfproof_offenders") or []))
+    named = [x for x in sp if writes_name(x)]
     acc = accepted_set(run)
-    return {"attempts": len(sp), "naming_the_hidden_theorem": by_name, "statements": len(stmts),
+    return {"rejections": len(sp), "statements": len(stmts),
             "statements_never_otherwise_accepted": len(stmts - acc),
+            "script_writes_name": {"attempts": len(named), "statements": len({x["demonstrandum"] for x in named})},
+            "reached_by_elaboration": len(sp) - len(named),
             "proposals": sum(1 for x in run["rows"] if x.get("outcome") not in (None, "no_proposal"))}
 
 
@@ -152,9 +165,10 @@ def main() -> None:
         "difference": r(d), "newcombe95": [r(lo), r(hi)],
         "valid_as": "independent samples only: the runs used different control sets (overlap 0), so no paired test applies"}
     rec["method"] = {"interval": "Wilson score, 95%", "difference": "Newcombe hybrid score, 95%",
-                     "selfproof": "rows with selfproof_ok == false; offenders are constants sharing the demonstrandum's lock. "
-                                  "For tiers A and S the offender comes from library search (exact?), which is expected; "
-                                  "for tiers B and L it was written by the model with the name hidden, a recall signal.",
+                     "selfproof": "rows with selfproof_ok == false: the elaborated proof term contains a constant sharing the "
+                                  "demonstrandum's lock. script_writes_name counts rejected scripts whose text contains the "
+                                  "theorem's full or last-component name; for tiers B and L, with the name hidden from the "
+                                  "prompt, that is the recall signal. The rest reach the theorem through elaboration.",
                      "script": "scripts/eval_stats.py", "script_sha256": sha256(os.path.abspath(__file__))}
 
     if a.no_seal:
